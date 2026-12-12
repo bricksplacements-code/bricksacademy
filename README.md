@@ -4,7 +4,12 @@ Sales site for **Producer Pathway VIP** and **Bricks Academy** — built to borr
 [editingevolution.com](https://www.editingevolution.com/) (cinematic video hero, proof, offer,
 sprint, reviews, who-it's-for, FAQ) with Bricks' own brand, content and real results.
 
-Live locally at <http://localhost:8100> while the dev server is running.
+Live at <https://bricksacademy-rho.vercel.app> · repo: <https://github.com/bricksplacements-code/bricksacademy>
+
+Run locally at <http://localhost:8100> while the dev server is running.
+
+This is a separate project from the storefront at <https://bricksdamane.vercel.app> — different folder,
+repo and Vercel project, so deploying this site does not touch the old one.
 
 ## Run it
 
