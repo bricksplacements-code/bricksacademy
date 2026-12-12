@@ -45,6 +45,7 @@ $$("[data-marquee]").forEach((wrap) => {
 
 /* ---------- reveal on scroll ---------- */
 const revealTargets = [
+  ...$$("[data-reveal]"),
   ...$$(".section__head"),
   ...$$(".card"),
   ...$$(".week"),
