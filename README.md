@@ -28,6 +28,8 @@ Then open <http://localhost:8100>.
 - **Stat block** — placements, audience, community size, rating.
 - **The Program** — seven-part bento: Vault, Placement Pipeline, Pro Technique Vault, weekly
   coaching, Verified Producer Network, Academy Lite, Content Creation Blueprint.
+- **Inside the Vault** — eight real Bricks Audio pack covers (Ultimate Bundle, All White Bricks 1–3,
+  Issa Brick, Bricks City, Digital Trap, Pablo's Hi-Hat) linking to their product pages.
 - **Curriculum** — six-week accordion with real lesson lists from the Academy.
 - **Results** — member quote cards with result chips, plus a screenshot wall.
 - **160 video reviews** — portrait YouTube cards that open a 9:16 lightbox player. All 160 live on
@@ -88,6 +90,7 @@ assets/
   video/        hero.mp4 + poster
   reviews/      member screenshots
   video-reviews/ YouTube thumbnails
+  vault/        Bricks Audio product covers
   fonts/        woff2 files
   img/          favicon
 ```
