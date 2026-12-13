@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>BRICKS ACADEMY — Turn Your Beats Into A Career</title>
 <meta name="description" content="The FOCUS2 method, the Placement Pipeline and the exact system Bricks used to go from homeless to producing for Drake, Young Thug and Lil Baby. Inside Producer Pathway." />
 <meta name="theme-color" content="#05070d" />
@@ -12,8 +12,9 @@
 <meta property="og:image" content="assets/video/hero-poster.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="assets/fonts/InterTight-400_800-normal.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="css/fonts.css" />
-<link rel="stylesheet" href="css/site.css?v=7" />
+<link rel="stylesheet" href="css/site.css?v=8" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -63,7 +64,7 @@
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="hero__media">
-      <video class="hero__video" src="assets/video/hero.mp4" poster="assets/video/hero-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <video class="hero__video" data-src="assets/video/hero.mp4" poster="assets/video/hero-poster.jpg" muted loop playsinline preload="metadata"></video>
       <div class="hero__scrim"></div>
       <div class="hero__glow" aria-hidden="true"></div>
     </div>
@@ -132,13 +133,13 @@
     <div class="marquee" data-marquee>
       <div class="marquee__track">
         <!-- duplicated in JS for a seamless loop -->
-        <figure class="shop"><img src="assets/reviews/kelv.jpg" alt="BeatStars sale notification: $1,400 total" loading="lazy" /><figcaption><span>$1,400</span> in one night</figcaption></figure>
-        <figure class="shop"><img src="assets/reviews/trippz.jpg" alt="Payment notification: $15,000" loading="lazy" /><figcaption><span>$15,000</span> independent</figcaption></figure>
-        <figure class="shop"><img src="assets/reviews/nick-cincotta.jpg" alt="Member message about making over $150,000 this year" loading="lazy" /><figcaption><span>$150K</span> year pace</figcaption></figure>
-        <figure class="shop"><img src="assets/reviews/lewis.jpg" alt="BeatStars sale notification: $300" loading="lazy" /><figcaption><span>$300</span> sale</figcaption></figure>
-        <figure class="shop"><img src="assets/reviews/clifford.jpg" alt="Invoice paid: $485.20" loading="lazy" /><figcaption><span>$500</span> beat sold</figcaption></figure>
-        <figure class="shop"><img src="assets/reviews/kyle.jpg" alt="Member message: 5 beats for $1,200" loading="lazy" /><figcaption><span>$1,200</span> pack</figcaption></figure>
-        <figure class="shop"><img src="assets/reviews/jaitoven.jpg" alt="Member message about a Money Man placement" loading="lazy" /><figcaption><span>Money Man</span> placement</figcaption></figure>
+        <figure class="shop"><img decoding="async" src="assets/reviews/kelv.jpg" alt="BeatStars sale notification: $1,400 total" loading="lazy" /><figcaption><span>$1,400</span> in one night</figcaption></figure>
+        <figure class="shop"><img decoding="async" src="assets/reviews/trippz.jpg" alt="Payment notification: $15,000" loading="lazy" /><figcaption><span>$15,000</span> independent</figcaption></figure>
+        <figure class="shop"><img decoding="async" src="assets/reviews/nick-cincotta.jpg" alt="Member message about making over $150,000 this year" loading="lazy" /><figcaption><span>$150K</span> year pace</figcaption></figure>
+        <figure class="shop"><img decoding="async" src="assets/reviews/lewis.jpg" alt="BeatStars sale notification: $300" loading="lazy" /><figcaption><span>$300</span> sale</figcaption></figure>
+        <figure class="shop"><img decoding="async" src="assets/reviews/clifford.jpg" alt="Invoice paid: $485.20" loading="lazy" /><figcaption><span>$500</span> beat sold</figcaption></figure>
+        <figure class="shop"><img decoding="async" src="assets/reviews/kyle.jpg" alt="Member message: 5 beats for $1,200" loading="lazy" /><figcaption><span>$1,200</span> pack</figcaption></figure>
+        <figure class="shop"><img decoding="async" src="assets/reviews/jaitoven.jpg" alt="Member message about a Money Man placement" loading="lazy" /><figcaption><span>Money Man</span> placement</figcaption></figure>
       </div>
     </div>
 
@@ -157,31 +158,31 @@
     <div class="awall" aria-label="Artists members have gotten placements with">
       <div class="awall__row">
         <div class="awall__track">
-          <figure class="awall__item"><span class="awall__circle"><img src="assets/artists/drake.jpg" alt="Drake" loading="lazy" /></span><figcaption>Drake</figcaption></figure>
-          <figure class="awall__item"><span class="awall__circle"><img src="assets/artists/lil-wayne.jpg" alt="Lil Wayne" loading="lazy" /></span><figcaption>Lil Wayne</figcaption></figure>
-          <figure class="awall__item"><span class="awall__circle"><img src="assets/artists/lil-baby.jpg" alt="Lil Baby" loading="lazy" /></span><figcaption>Lil Baby</figcaption></figure>
-          <figure class="awall__item"><span class="awall__circle"><img src="assets/artists/young-thug.jpg" alt="Young Thug" loading="lazy" /></span><figcaption>Young Thug</figcaption></figure>
-          <figure class="awall__item"><span class="awall__circle"><img src="assets/artists/gunna.jpg" alt="Gunna" loading="lazy" /></span><figcaption>Gunna</figcaption></figure>
-          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img src="assets/artists/drake.jpg" alt="" loading="lazy" /></span><figcaption>Drake</figcaption></figure>
-          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img src="assets/artists/lil-wayne.jpg" alt="" loading="lazy" /></span><figcaption>Lil Wayne</figcaption></figure>
-          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img src="assets/artists/lil-baby.jpg" alt="" loading="lazy" /></span><figcaption>Lil Baby</figcaption></figure>
-          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img src="assets/artists/young-thug.jpg" alt="" loading="lazy" /></span><figcaption>Young Thug</figcaption></figure>
-          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img src="assets/artists/gunna.jpg" alt="" loading="lazy" /></span><figcaption>Gunna</figcaption></figure>
+          <figure class="awall__item"><span class="awall__circle"><img decoding="async" src="assets/artists/drake.jpg" alt="Drake" loading="lazy" /></span><figcaption>Drake</figcaption></figure>
+          <figure class="awall__item"><span class="awall__circle"><img decoding="async" src="assets/artists/lil-wayne.jpg" alt="Lil Wayne" loading="lazy" /></span><figcaption>Lil Wayne</figcaption></figure>
+          <figure class="awall__item"><span class="awall__circle"><img decoding="async" src="assets/artists/lil-baby.jpg" alt="Lil Baby" loading="lazy" /></span><figcaption>Lil Baby</figcaption></figure>
+          <figure class="awall__item"><span class="awall__circle"><img decoding="async" src="assets/artists/young-thug.jpg" alt="Young Thug" loading="lazy" /></span><figcaption>Young Thug</figcaption></figure>
+          <figure class="awall__item"><span class="awall__circle"><img decoding="async" src="assets/artists/gunna.jpg" alt="Gunna" loading="lazy" /></span><figcaption>Gunna</figcaption></figure>
+          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img decoding="async" src="assets/artists/drake.jpg" alt="" loading="lazy" /></span><figcaption>Drake</figcaption></figure>
+          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img decoding="async" src="assets/artists/lil-wayne.jpg" alt="" loading="lazy" /></span><figcaption>Lil Wayne</figcaption></figure>
+          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img decoding="async" src="assets/artists/lil-baby.jpg" alt="" loading="lazy" /></span><figcaption>Lil Baby</figcaption></figure>
+          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img decoding="async" src="assets/artists/young-thug.jpg" alt="" loading="lazy" /></span><figcaption>Young Thug</figcaption></figure>
+          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img decoding="async" src="assets/artists/gunna.jpg" alt="" loading="lazy" /></span><figcaption>Gunna</figcaption></figure>
         </div>
       </div>
 
       <div class="awall__row awall__row--reverse">
         <div class="awall__track">
-          <figure class="awall__item"><span class="awall__circle"><img src="assets/artists/meek-mill.jpg" alt="Meek Mill" loading="lazy" /></span><figcaption>Meek Mill</figcaption></figure>
-          <figure class="awall__item"><span class="awall__circle"><img src="assets/artists/kevin-gates.jpg" alt="Kevin Gates" loading="lazy" /></span><figcaption>Kevin Gates</figcaption></figure>
-          <figure class="awall__item"><span class="awall__circle"><img src="assets/artists/migos.jpg" alt="Migos" loading="lazy" /></span><figcaption>Migos</figcaption></figure>
-          <figure class="awall__item"><span class="awall__circle"><img src="assets/artists/21-savage.jpg" alt="21 Savage" loading="lazy" /></span><figcaption>21 Savage</figcaption></figure>
-          <figure class="awall__item"><span class="awall__circle"><img src="assets/artists/nba-youngboy.jpg" alt="NBA YoungBoy" loading="lazy" /></span><figcaption>NBA YoungBoy</figcaption></figure>
-          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img src="assets/artists/meek-mill.jpg" alt="" loading="lazy" /></span><figcaption>Meek Mill</figcaption></figure>
-          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img src="assets/artists/kevin-gates.jpg" alt="" loading="lazy" /></span><figcaption>Kevin Gates</figcaption></figure>
-          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img src="assets/artists/migos.jpg" alt="" loading="lazy" /></span><figcaption>Migos</figcaption></figure>
-          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img src="assets/artists/21-savage.jpg" alt="" loading="lazy" /></span><figcaption>21 Savage</figcaption></figure>
-          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img src="assets/artists/nba-youngboy.jpg" alt="" loading="lazy" /></span><figcaption>NBA YoungBoy</figcaption></figure>
+          <figure class="awall__item"><span class="awall__circle"><img decoding="async" src="assets/artists/meek-mill.jpg" alt="Meek Mill" loading="lazy" /></span><figcaption>Meek Mill</figcaption></figure>
+          <figure class="awall__item"><span class="awall__circle"><img decoding="async" src="assets/artists/kevin-gates.jpg" alt="Kevin Gates" loading="lazy" /></span><figcaption>Kevin Gates</figcaption></figure>
+          <figure class="awall__item"><span class="awall__circle"><img decoding="async" src="assets/artists/migos.jpg" alt="Migos" loading="lazy" /></span><figcaption>Migos</figcaption></figure>
+          <figure class="awall__item"><span class="awall__circle"><img decoding="async" src="assets/artists/21-savage.jpg" alt="21 Savage" loading="lazy" /></span><figcaption>21 Savage</figcaption></figure>
+          <figure class="awall__item"><span class="awall__circle"><img decoding="async" src="assets/artists/nba-youngboy.jpg" alt="NBA YoungBoy" loading="lazy" /></span><figcaption>NBA YoungBoy</figcaption></figure>
+          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img decoding="async" src="assets/artists/meek-mill.jpg" alt="" loading="lazy" /></span><figcaption>Meek Mill</figcaption></figure>
+          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img decoding="async" src="assets/artists/kevin-gates.jpg" alt="" loading="lazy" /></span><figcaption>Kevin Gates</figcaption></figure>
+          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img decoding="async" src="assets/artists/migos.jpg" alt="" loading="lazy" /></span><figcaption>Migos</figcaption></figure>
+          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img decoding="async" src="assets/artists/21-savage.jpg" alt="" loading="lazy" /></span><figcaption>21 Savage</figcaption></figure>
+          <figure class="awall__item" aria-hidden="true"><span class="awall__circle"><img decoding="async" src="assets/artists/nba-youngboy.jpg" alt="" loading="lazy" /></span><figcaption>NBA YoungBoy</figcaption></figure>
         </div>
       </div>
     </div>
@@ -206,23 +207,23 @@
       <div class="wall">
         <div class="wall__main">
           <figure class="wall__tile wall__tile--hero">
-            <img src="assets/awards/group-plaques.jpg" alt="Six Bricks Academy members standing in a living room holding RIAA platinum and gold plaques" loading="lazy" />
+            <img decoding="async" src="assets/awards/group-plaques.jpg" alt="Six Bricks Academy members standing in a living room holding RIAA platinum and gold plaques" loading="lazy" />
             <figcaption><span>Plaque night</span>Six members. Six records. One room.</figcaption>
           </figure>
 
           <div class="wall__pair">
             <figure class="wall__tile">
-              <img src="assets/awards/kevin-gates.jpg" alt="Two members holding Kevin Gates gold plaques in front of the academy plaque wall" loading="lazy" />
+              <img decoding="async" src="assets/awards/kevin-gates.jpg" alt="Two members holding Kevin Gates gold plaques in front of the academy plaque wall" loading="lazy" />
             </figure>
             <figure class="wall__tile">
-              <img src="assets/awards/platinum-500k.jpg" alt="RIAA plaque for Live Up To My Name, over 500,000 sold" loading="lazy" />
+              <img decoding="async" src="assets/awards/platinum-500k.jpg" alt="RIAA plaque for Live Up To My Name, over 500,000 sold" loading="lazy" />
             </figure>
           </div>
         </div>
 
         <div class="wall__side">
           <figure class="wall__tile wall__tile--tall">
-            <img src="assets/awards/billboard-wall.jpg" alt="Member holding two RIAA plaques in front of a wall of Billboard No. 1 awards" loading="lazy" />
+            <img decoding="async" src="assets/awards/billboard-wall.jpg" alt="Member holding two RIAA plaques in front of a wall of Billboard No. 1 awards" loading="lazy" />
             <figcaption><span>Billboard No. 1</span>The wall behind the wall.</figcaption>
           </figure>
 
@@ -274,7 +275,7 @@
 
       <div class="room">
         <figure class="room__band">
-          <img src="assets/community/studio-night.jpg" alt="Bricks Academy members gathered around a laptop running FL Studio at a retreat" loading="lazy" />
+          <img decoding="async" src="assets/community/studio-night.jpg" alt="Bricks Academy members gathered around a laptop running FL Studio at a retreat" loading="lazy" />
           <figcaption>
             <span>Retreat night</span>
             <strong>Producers, laptops open, nobody watching the clock.</strong>
@@ -283,12 +284,12 @@
 
         <div class="room__row">
           <figure class="room__tile">
-            <img src="assets/community/mentorship.jpg" alt="Bricks with a young member holding Kevin Gates plaques in the academy hallway" loading="lazy" />
+            <img decoding="async" src="assets/community/mentorship.jpg" alt="Bricks with a young member holding Kevin Gates plaques in the academy hallway" loading="lazy" />
             <figcaption><span>Mentorship</span>First plaque. Same hallway.</figcaption>
           </figure>
 
           <figure class="room__tile">
-            <img src="assets/community/academy-tee.jpg" alt="Member in a Bricks Academy t-shirt holding a Beautiful Thugger Girls plaque" loading="lazy" />
+            <img decoding="async" src="assets/community/academy-tee.jpg" alt="Member in a Bricks Academy t-shirt holding a Beautiful Thugger Girls plaque" loading="lazy" />
             <figcaption><span>Members first</span>The shirt comes with the room.</figcaption>
           </figure>
 
@@ -332,14 +333,14 @@
 
       <div class="founder__media">
         <figure class="founder__shot founder__shot--main">
-          <img src="assets/founder/founder-plaque.jpg" alt="Bricks holding a Kevin Gates gold plaque in the academy hallway" loading="lazy" />
+          <img decoding="async" src="assets/founder/founder-plaque.jpg" alt="Bricks holding a Kevin Gates gold plaque in the academy hallway" loading="lazy" />
           <figcaption><span>Bricks</span> Producer · Mentor</figcaption>
         </figure>
         <figure class="founder__shot">
-          <img src="assets/founder/founder-500k.jpg" alt="Bricks with the RIAA plaque for Live Up To My Name, over 500,000 sold" loading="lazy" />
+          <img decoding="async" src="assets/founder/founder-500k.jpg" alt="Bricks with the RIAA plaque for Live Up To My Name, over 500,000 sold" loading="lazy" />
         </figure>
         <figure class="founder__shot">
-          <img src="assets/founder/founder-wall.jpg" alt="Bricks hanging a platinum record on the academy plaque wall" loading="lazy" />
+          <img decoding="async" src="assets/founder/founder-wall.jpg" alt="Bricks hanging a platinum record on the academy plaque wall" loading="lazy" />
         </figure>
       </div>
     </div>
@@ -481,35 +482,35 @@
 
         <div class="vault__grid">
           <a class="pack" href="https://www.bricksaudio.com/products/ultimate-bricks-drum-kit-2025-bundle" target="_blank" rel="noopener">
-            <span class="pack__img"><img src="assets/vault/ultimate-bundle.png" alt="Ultimate Bricks Drum Kit 2025 Bundle" loading="lazy" /></span>
+            <span class="pack__img"><img decoding="async" src="assets/vault/ultimate-bundle.jpg" alt="Ultimate Bricks Drum Kit 2025 Bundle" loading="lazy" /></span>
             <span class="pack__meta"><strong>Ultimate Bricks Bundle</strong><small>Drum kit bundle</small></span>
           </a>
           <a class="pack" href="https://www.bricksaudio.com/products/all-white-bricks-bricksdamane-drum-kit" target="_blank" rel="noopener">
-            <span class="pack__img"><img src="assets/vault/all-white-bricks.png" alt="All White Bricks drum kit" loading="lazy" /></span>
+            <span class="pack__img"><img decoding="async" src="assets/vault/all-white-bricks.jpg" alt="All White Bricks drum kit" loading="lazy" /></span>
             <span class="pack__meta"><strong>All White Bricks</strong><small>Drum kit</small></span>
           </a>
           <a class="pack" href="https://www.bricksaudio.com/products/all-white-bricks-2" target="_blank" rel="noopener">
-            <span class="pack__img"><img src="assets/vault/all-white-bricks-2.png" alt="All White Bricks 2 drum kit" loading="lazy" /></span>
+            <span class="pack__img"><img decoding="async" src="assets/vault/all-white-bricks-2.jpg" alt="All White Bricks 2 drum kit" loading="lazy" /></span>
             <span class="pack__meta"><strong>All White Bricks 2</strong><small>Drum kit</small></span>
           </a>
           <a class="pack" href="https://www.bricksaudio.com/products/all-white-bricks-3" target="_blank" rel="noopener">
-            <span class="pack__img"><img src="assets/vault/all-white-bricks-3.png" alt="All White Bricks 3 drum kit" loading="lazy" /></span>
+            <span class="pack__img"><img decoding="async" src="assets/vault/all-white-bricks-3.jpg" alt="All White Bricks 3 drum kit" loading="lazy" /></span>
             <span class="pack__meta"><strong>All White Bricks 3</strong><small>Drum kit</small></span>
           </a>
           <a class="pack" href="https://www.bricksaudio.com/products/issa-kit-bricksdamane-drum-kit" target="_blank" rel="noopener">
-            <span class="pack__img"><img src="assets/vault/issa-brick.png" alt="Issa Brick drum kit" loading="lazy" /></span>
+            <span class="pack__img"><img decoding="async" src="assets/vault/issa-brick.jpg" alt="Issa Brick drum kit" loading="lazy" /></span>
             <span class="pack__meta"><strong>Issa Brick</strong><small>Drum kit</small></span>
           </a>
           <a class="pack" href="https://www.bricksaudio.com/products/bricks-city-melody-kit" target="_blank" rel="noopener">
-            <span class="pack__img"><img src="assets/vault/bricks-city.png" alt="Bricks City R&amp;B melody kit" loading="lazy" /></span>
+            <span class="pack__img"><img decoding="async" src="assets/vault/bricks-city.jpg" alt="Bricks City R&amp;B melody kit" loading="lazy" /></span>
             <span class="pack__meta"><strong>Bricks City</strong><small>R&amp;B melody kit</small></span>
           </a>
           <a class="pack" href="https://www.bricksaudio.com/products/digital-midi-pack-trap" target="_blank" rel="noopener">
-            <span class="pack__img"><img src="assets/vault/digital-trap.png" alt="Digital Trap MIDI pack" loading="lazy" /></span>
+            <span class="pack__img"><img decoding="async" src="assets/vault/digital-trap.jpg" alt="Digital Trap MIDI pack" loading="lazy" /></span>
             <span class="pack__meta"><strong>Digital Trap</strong><small>MIDI pack</small></span>
           </a>
           <a class="pack" href="https://www.bricksaudio.com/products/pablos-hi-hat-midi-pack" target="_blank" rel="noopener">
-            <span class="pack__img"><img src="assets/vault/pablos-hi-hat.png" alt="Pablo's Hi-Hat MIDI loops" loading="lazy" /></span>
+            <span class="pack__img"><img decoding="async" src="assets/vault/pablos-hi-hat.jpg" alt="Pablo's Hi-Hat MIDI loops" loading="lazy" /></span>
             <span class="pack__meta"><strong>Pablo's Hi-Hat</strong><small>MIDI loops</small></span>
           </a>
         </div>
@@ -704,17 +705,17 @@
       </div>
 
       <div class="shots" role="list" aria-label="Screenshots of member messages">
-        <figure class="shot" role="listitem"><img src="assets/reviews/james.jpg" alt="Message: made my first ever sale for $500" loading="lazy" /><figcaption>“My first ever sale — $500.”</figcaption></figure>
-        <figure class="shot" role="listitem"><img src="assets/reviews/trilldrew.jpg" alt="Message about getting a studio job and selling two beats" loading="lazy" /><figcaption>“Studio job. Two beats sold in two days.”</figcaption></figure>
-        <figure class="shot" role="listitem"><img src="assets/reviews/vaely.jpg" alt="Message: sold my first beat for $100" loading="lazy" /><figcaption>“Sold my first beat for $100.”</figcaption></figure>
-        <figure class="shot" role="listitem"><img src="assets/reviews/huesofden.jpg" alt="Message about the course helping after five years producing" loading="lazy" /><figcaption>“Five years in — this was the cherry on top.”</figcaption></figure>
+        <figure class="shot" role="listitem"><img decoding="async" src="assets/reviews/james.jpg" alt="Message: made my first ever sale for $500" loading="lazy" /><figcaption>“My first ever sale — $500.”</figcaption></figure>
+        <figure class="shot" role="listitem"><img decoding="async" src="assets/reviews/trilldrew.jpg" alt="Message about getting a studio job and selling two beats" loading="lazy" /><figcaption>“Studio job. Two beats sold in two days.”</figcaption></figure>
+        <figure class="shot" role="listitem"><img decoding="async" src="assets/reviews/vaely.jpg" alt="Message: sold my first beat for $100" loading="lazy" /><figcaption>“Sold my first beat for $100.”</figcaption></figure>
+        <figure class="shot" role="listitem"><img decoding="async" src="assets/reviews/huesofden.jpg" alt="Message about the course helping after five years producing" loading="lazy" /><figcaption>“Five years in — this was the cherry on top.”</figcaption></figure>
       </div>
 
       <div class="shots shots--more" role="list" aria-label="More member screenshots">
-        <figure class="shot" role="listitem"><img src="assets/reviews/travy.jpg" alt="Message about a first placement after week 4" loading="lazy" /><figcaption>“First placement. Week 4 gems.”</figcaption></figure>
-        <figure class="shot" role="listitem"><img src="assets/reviews/jey.jpg" alt="Message: paid $500 for two beats" loading="lazy" /><figcaption>“$500 for two beats — now on his album.”</figcaption></figure>
-        <figure class="shot" role="listitem"><img src="assets/reviews/clifford.jpg" alt="Payment notification for $485.20" loading="lazy" /><figcaption>“Sold one for $500. Lesssgooo.”</figcaption></figure>
-        <figure class="shot" role="listitem"><img src="assets/reviews/drumkamp.jpg" alt="Message about the webinar and mindset" loading="lazy" /><figcaption>“Your words got a nigga in tears.”</figcaption></figure>
+        <figure class="shot" role="listitem"><img decoding="async" src="assets/reviews/travy.jpg" alt="Message about a first placement after week 4" loading="lazy" /><figcaption>“First placement. Week 4 gems.”</figcaption></figure>
+        <figure class="shot" role="listitem"><img decoding="async" src="assets/reviews/jey.jpg" alt="Message: paid $500 for two beats" loading="lazy" /><figcaption>“$500 for two beats — now on his album.”</figcaption></figure>
+        <figure class="shot" role="listitem"><img decoding="async" src="assets/reviews/clifford.jpg" alt="Payment notification for $485.20" loading="lazy" /><figcaption>“Sold one for $500. Lesssgooo.”</figcaption></figure>
+        <figure class="shot" role="listitem"><img decoding="async" src="assets/reviews/drumkamp.jpg" alt="Message about the webinar and mindset" loading="lazy" /><figcaption>“Your words got a nigga in tears.”</figcaption></figure>
       </div>
 
       <p class="shots__note">Screenshots shared with permission. Results vary — these are individual member wins, not a guarantee.</p>
@@ -732,43 +733,43 @@
 
       <div class="videos">
         <button class="video" data-video="vQxY9kskwjQ" aria-label="Play review from Papy Crush">
-          <span class="video__frame"><img src="assets/video-reviews/vQxY9kskwjQ.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="video__frame"><img decoding="async" src="assets/video-reviews/vQxY9kskwjQ.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
           <span class="video__meta"><strong>Papy Crush</strong><small>“Helps achieve goals”</small></span>
         </button>
         <button class="video" data-video="5S1LlHA8Pd0" aria-label="Play review from Dragolight Pro">
-          <span class="video__frame"><img src="assets/video-reviews/5S1LlHA8Pd0.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="video__frame"><img decoding="async" src="assets/video-reviews/5S1LlHA8Pd0.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
           <span class="video__meta"><strong>Dragolight Pro</strong><small>“Answers all questions”</small></span>
         </button>
         <button class="video" data-video="DcGcZ56_rRg" aria-label="Play review from ATL Production">
-          <span class="video__frame"><img src="assets/video-reviews/DcGcZ56_rRg.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="video__frame"><img decoding="async" src="assets/video-reviews/DcGcZ56_rRg.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
           <span class="video__meta"><strong>ATL Production</strong><small>“Saved my sound”</small></span>
         </button>
         <button class="video" data-video="TifHXIF1IS0" aria-label="Play review from Tony Bell">
-          <span class="video__frame"><img src="assets/video-reviews/TifHXIF1IS0.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="video__frame"><img decoding="async" src="assets/video-reviews/TifHXIF1IS0.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
           <span class="video__meta"><strong>Tony Bell</strong><small>“Drops gems”</small></span>
         </button>
         <button class="video" data-video="wnFMtIuObZQ" aria-label="Play review from Spacey">
-          <span class="video__frame"><img src="assets/video-reviews/wnFMtIuObZQ.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="video__frame"><img decoding="async" src="assets/video-reviews/wnFMtIuObZQ.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
           <span class="video__meta"><strong>Spacey</strong><small>“Changes the element of your beats”</small></span>
         </button>
         <button class="video" data-video="7ge9Wz2_-KI" aria-label="Play review from Billy Big Shot Beats">
-          <span class="video__frame"><img src="assets/video-reviews/7ge9Wz2_-KI.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="video__frame"><img decoding="async" src="assets/video-reviews/7ge9Wz2_-KI.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
           <span class="video__meta"><strong>Billy Big Shot Beats</strong><small>“Steps up your game”</small></span>
         </button>
         <button class="video" data-video="2A9q4TJGlQ0" aria-label="Play review from Golden Boi">
-          <span class="video__frame"><img src="assets/video-reviews/2A9q4TJGlQ0.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="video__frame"><img decoding="async" src="assets/video-reviews/2A9q4TJGlQ0.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
           <span class="video__meta"><strong>Golden Boi</strong><small>“A multi-faceted course”</small></span>
         </button>
         <button class="video" data-video="dDuJ92yMdc8" aria-label="Play review from Jermaine Jackson">
-          <span class="video__frame"><img src="assets/video-reviews/dDuJ92yMdc8.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="video__frame"><img decoding="async" src="assets/video-reviews/dDuJ92yMdc8.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
           <span class="video__meta"><strong>Jermaine Jackson</strong><small>“The best investment”</small></span>
         </button>
         <button class="video" data-video="XEoktlpWThA" aria-label="Play review from Prod Zodiak">
-          <span class="video__frame"><img src="assets/video-reviews/XEoktlpWThA.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="video__frame"><img decoding="async" src="assets/video-reviews/XEoktlpWThA.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
           <span class="video__meta"><strong>Prod Zodiak</strong><small>“More than a school”</small></span>
         </button>
         <button class="video" data-video="JcHK1iumvHk" aria-label="Play review from Mo Plutch">
-          <span class="video__frame"><img src="assets/video-reviews/JcHK1iumvHk.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
+          <span class="video__frame"><img decoding="async" src="assets/video-reviews/JcHK1iumvHk.jpg" alt="" loading="lazy" /><span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span></span>
           <span class="video__meta"><strong>Mo Plutch</strong><small>“Faith and dedication”</small></span>
         </button>
       </div>
@@ -948,6 +949,6 @@
 </div>
 
 
-<script src="js/site.js?v=3"></script>
+<script src="js/site.js?v=5"></script>
 </body>
 </html>

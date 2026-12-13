@@ -7,6 +7,25 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* ---------- hero video: desktop only (mobile/data-saver get the poster) ---------- */
+const heroVideo = $(".hero__video");
+const saveData = navigator.connection?.saveData === true;
+if (
+  heroVideo && heroVideo.dataset.src && !reduceMotion && !saveData &&
+  window.matchMedia("(min-width: 721px)").matches
+) {
+  heroVideo.setAttribute("autoplay", "");
+  heroVideo.preload = "auto";
+  heroVideo.src = heroVideo.dataset.src;
+  const tryPlay = () => {
+    const played = heroVideo.play();
+    if (played) played.catch(() => {});
+  };
+  tryPlay();
+  heroVideo.addEventListener("canplay", tryPlay, { once: true });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tryPlay(); });
+}
+
 /* ---------- sticky nav ---------- */
 const nav = $("#nav");
 const onScroll = () => nav.classList.toggle("is-stuck", window.scrollY > 24);
