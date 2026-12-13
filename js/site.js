@@ -1,11 +1,7 @@
 /* ============================================================
    BRICKS ACADEMY — interactions
-   Set the checkout URLs below when enrollment goes live.
+   Join buttons link straight to Skool (see hrefs in index.html).
    ============================================================ */
-const CHECKOUT = {
-  vip: "",      // e.g. "https://www.skool.com/producer-pathway-vip-4416"
-  academy: "",  // e.g. "https://goodmusicproducer.com/order-page1648134542108"
-};
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -166,64 +162,6 @@ $$("[data-close-player]").forEach((el) => el.addEventListener("click", closePlay
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !player.hidden) closePlayer();
 });
-
-/* ---------- toast ---------- */
-const toast = $(".toast");
-let toastTimer;
-const showToast = (msg) => {
-  toast.textContent = msg;
-  toast.hidden = false;
-  requestAnimationFrame(() => toast.classList.add("is-on"));
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("is-on");
-    setTimeout(() => (toast.hidden = true), 250);
-  }, 3200);
-};
-
-/* ---------- checkout buttons ---------- */
-$$("[data-plan]").forEach((btn) => {
-  btn.addEventListener("click", (e) => {
-    const url = CHECKOUT[btn.dataset.plan];
-    if (url) {
-      btn.href = url;
-      btn.target = "_blank";
-      btn.rel = "noopener";
-      return;
-    }
-    e.preventDefault();
-    $("#join").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-    $("#email").focus({ preventScroll: true });
-    showToast("Enrollment opens soon — leave your email and you'll be first in.");
-  });
-});
-
-/* ---------- notify form ---------- */
-const form = $("[data-notify]");
-if (form) {
-  const input = $("#email");
-  const msg = $(".notify__msg", form);
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      msg.textContent = "Enter a valid email address.";
-      msg.style.color = "var(--bad)";
-      input.focus();
-      return;
-    }
-    try {
-      const list = JSON.parse(localStorage.getItem("bricks-waitlist") || "[]");
-      if (!list.includes(email)) list.push(email);
-      localStorage.setItem("bricks-waitlist", JSON.stringify(list));
-    } catch {}
-    form.classList.add("is-sent");
-    msg.style.color = "var(--good)";
-    msg.textContent = "You're on the list. Watch your inbox.";
-    input.value = "";
-    showToast("Saved. You'll hear from us when enrollment opens.");
-  });
-}
 
 /* ---------- avatars ---------- */
 $$(".avatar[data-initials]").forEach((el) => {

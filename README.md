@@ -46,25 +46,9 @@ Then open <http://localhost:8100>.
 - **Results** — member quote cards with result chips, plus a screenshot wall.
 - **160 video reviews** — portrait YouTube cards that open a 9:16 lightbox player. All 160 live on
   [@thebricksacademy1157](https://www.youtube.com/@thebricksacademy1157).
-- **How it works**, **who it's for / not for**, **FAQ**, **pricing/enrollment** and footer.
-- **Email capture** — no backend; emails are stored in `localStorage` (`bricks-waitlist`) and the UI
-  confirms. Wire it to ConvertKit/Mailchimp/Skool when ready.
-- **Checkout buttons** — currently show "Enrollment opens soon" and focus the email field. Add the
-  real URLs in `js/site.js`.
-
-## Add the real checkout links
-
-Open `js/site.js` and set:
-
-```js
-const CHECKOUT = {
-  vip: "https://www.skool.com/producer-pathway-vip-4416",
-  academy: "https://goodmusicproducer.com/order-page1648134542108",
-};
-```
-
-With a URL present, the plan buttons open it in a new tab. With it empty, they scroll to the
-enrollment form and show a toast.
+- **How it works**, **who it's for / not for**, **FAQ** and footer.
+- **Join buttons** — link straight to Skool (Producer Pathway VIP). There is no on-site
+  enrollment/pricing section or email form.
 
 ## Swap the media
 
@@ -100,7 +84,7 @@ css/
   fonts.css     local @font-face (Inter, Inter Tight, JetBrains Mono)
   site.css      tokens, layout, sections, responsive, reduced motion
 js/
-  site.js       nav, reveal, counters, video lightbox, checkout, email capture
+  site.js       nav, reveal, counters, video lightbox
 assets/
   video/        hero.mp4 + poster
   reviews/      member screenshots
@@ -119,7 +103,7 @@ assets/
 - Colours and type: near-black `#05070d`, blue `#3b82f6` / sky `#7cc4ff`, Inter Tight display,
   Inter body, JetBrains Mono labels.
 - Motion respects `prefers-reduced-motion`; the hero falls back to its poster.
-- `index.html` loads `css/site.css?v=6` and `js/site.js?v=2`; bump the version after editing either
+- `index.html` loads `css/site.css?v=7` and `js/site.js?v=3`; bump the version after editing either
   file so deploys and local reloads don't serve a stale copy.
 - Screenshots are the member's own submissions. Add the same "results vary" disclaimer wherever
   they're reused.
