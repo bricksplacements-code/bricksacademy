@@ -51,7 +51,6 @@ const revealTargets = [
   ...$$(".week"),
   ...$$(".quote"),
   ...$$(".shot"),
-  ...$$(".stat"),
   ...$$(".steps li"),
   ...$$(".fit__col"),
   ...$$(".plan"),
@@ -129,6 +128,20 @@ $$("[data-close-film]").forEach((btn) => btn.addEventListener("click", closeFilm
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !film.hidden) closeFilm();
 });
+
+/* ---------- main film (video sales letter) ---------- */
+const vsl = $(".vsl");
+if (vsl) {
+  const vslVideo = $(".vsl__video", vsl);
+  const vslPlay = $(".vsl__play", vsl);
+  vslPlay.addEventListener("click", () => {
+    vslVideo.controls = true;
+    vslVideo.muted = false;
+    vslVideo.play().catch(() => {});
+  });
+  vslVideo.addEventListener("play", () => vsl.classList.add("is-playing"));
+  vslVideo.addEventListener("pause", () => vsl.classList.remove("is-playing"));
+}
 
 /* ---------- video review lightbox ---------- */
 const player = $(".player");

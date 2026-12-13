@@ -24,8 +24,9 @@ Then open <http://localhost:8100>.
 ## What's inside
 
 - **Hero** — full-bleed retreat montage with gradient scrim, headline, stats and two CTAs.
+- **Main film** — a large 16:9 video sales-letter block at the top (`#film`). Click plays inline
+  with sound and native controls; the poster is `assets/video/hero-poster.jpg`.
 - **Receipts marquee** — BeatStars/Ledger screenshots of member sales, paused on hover.
-- **Stat block** — placements, audience, community size, rating.
 - **Artist wall** — "Our members have gotten placements with": two counter-scrolling rows of circular
   artist photos (Drake, Lil Wayne, Lil Baby, Young Thug, Gunna, Meek Mill, Kevin Gates, Migos,
   21 Savage, NBA YoungBoy), styled after cymatics.fm. Photos via Wikimedia Commons.
@@ -34,8 +35,11 @@ Then open <http://localhost:8100>.
   silhouette path is public-domain (Wikimedia Commons, CC0); every other frame is a real photo.
 - **Community / The room** — retreat group photo with a Jaitoven placement quote and two mentorship
   portraits. Photographed at the Academy.
-- **The Program** — seven-part bento: Vault, Placement Pipeline, Pro Technique Vault, weekly
-  coaching, Verified Producer Network, Academy Lite, Content Creation Blueprint.
+- **The Program** — twelve-part bento: Vault (1,000+ sounds, presets and MIDI packs), Placement
+  Pipeline, beats played for multi-platinum artists working on albums, label partnerships for
+  newly signed artists, piano classes, beat reviews from top producers, exclusive bonus content,
+  Pro Technique Vault, weekly coaching, Verified Producer Network, Academy Lite and Content
+  Creation Blueprint.
 - **Inside the Vault** — eight real Bricks Audio pack covers (Ultimate Bundle, All White Bricks 1–3,
   Issa Brick, Bricks City, Digital Trap, Pablo's Hi-Hat) linking to their product pages.
 - **Curriculum** — six-week accordion with real lesson lists from the Academy.
@@ -68,6 +72,7 @@ enrollment form and show a toast.
 | --- | --- |
 | Hero video | `assets/video/hero.mp4` (16:9, muted-friendly, ~20s loop) |
 | Hero poster | `assets/video/hero-poster.jpg` |
+| Main film / VSL | `assets/video/hero.mp4` — swap the `src` in the `.vsl__frame` video for your sales video |
 | Retreat film (modal) | same `hero.mp4` — change the `<video>` source in the `.film` block |
 | Member screenshots | `assets/reviews/*.jpg` (9:16 crops) |
 | Video review thumbs | `assets/video-reviews/<youtube-id>.jpg` (9:16 crops) |
@@ -102,6 +107,7 @@ assets/
   video-reviews/ YouTube thumbnails
   vault/        Bricks Audio product covers
   artists/      placement artist portraits (Wikimedia Commons)
+  founder/      Bricks with plaques (portrait, 500K plaque, plaque wall)
   awards/       plaque-night and Billboard-wall photos + Grammy silhouette
   community/    retreat and mentorship photos
   fonts/        woff2 files
@@ -113,8 +119,8 @@ assets/
 - Colours and type: near-black `#05070d`, blue `#3b82f6` / sky `#7cc4ff`, Inter Tight display,
   Inter body, JetBrains Mono labels.
 - Motion respects `prefers-reduced-motion`; the hero falls back to its poster.
-- `index.html` loads `css/site.css?v=5`; bump that number after CSS changes so deploys and local
-  reloads don't serve a stale stylesheet.
+- `index.html` loads `css/site.css?v=6` and `js/site.js?v=2`; bump the version after editing either
+  file so deploys and local reloads don't serve a stale copy.
 - Screenshots are the member's own submissions. Add the same "results vary" disclaimer wherever
   they're reused.
 - Deploy as a static site (Vercel: `vercel --prod`).
