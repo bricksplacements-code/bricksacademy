@@ -26,6 +26,9 @@ Then open <http://localhost:8100>.
 - **Hero** — full-bleed retreat montage with gradient scrim, headline, stats and two CTAs.
 - **Receipts marquee** — BeatStars/Ledger screenshots of member sales, paused on hover.
 - **Stat block** — placements, audience, community size, rating.
+- **Artist wall** — "Our members have gotten placements with": two counter-scrolling rows of circular
+  artist photos (Drake, Lil Wayne, Lil Baby, Young Thug, Gunna, Meek Mill, Kevin Gates, Migos,
+  21 Savage, NBA YoungBoy), styled after cymatics.fm. Photos via Wikimedia Commons.
 - **The Program** — seven-part bento: Vault, Placement Pipeline, Pro Technique Vault, weekly
   coaching, Verified Producer Network, Academy Lite, Content Creation Blueprint.
 - **Inside the Vault** — eight real Bricks Audio pack covers (Ultimate Bundle, All White Bricks 1–3,
@@ -91,6 +94,7 @@ assets/
   reviews/      member screenshots
   video-reviews/ YouTube thumbnails
   vault/        Bricks Audio product covers
+  artists/      placement artist portraits (Wikimedia Commons)
   fonts/        woff2 files
   img/          favicon
 ```

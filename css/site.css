@@ -507,6 +507,50 @@ em { font-style: normal; }
 }
 
 /* ------------------------------------------------------------
+   Artist wall
+   ------------------------------------------------------------ */
+.awall-section { position: relative; overflow: hidden; }
+.awall__glow {
+  position: absolute; left: 50%; margin-left: -550px; top: 16%;
+  width: 1100px; height: 640px;
+  background: radial-gradient(closest-side, rgba(59, 130, 246, 0.15), rgba(139, 92, 246, 0.06) 55%, transparent 72%);
+  filter: blur(50px); pointer-events: none;
+  animation: aurora 18s var(--ease) infinite alternate;
+}
+.awall-section .wrap { position: relative; }
+.awall-section .section__head { max-width: 940px; }
+.awall-section .h2 { font-size: clamp(2rem, 4.4vw, 3.5rem); white-space: nowrap; }
+.awall {
+  position: relative; display: grid; gap: 1.9rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.awall__row { overflow: hidden; }
+.awall__track {
+  display: flex; width: max-content;
+  animation: awallmove 38s linear infinite;
+  will-change: transform;
+}
+.awall__row--reverse .awall__track { animation-duration: 46s; animation-direction: reverse; }
+@keyframes awallmove { to { transform: translateX(-50%); } }
+.awall:hover .awall__track { animation-play-state: paused; }
+.awall__item { flex: none; width: 168px; margin-right: 2.2rem; text-align: center; }
+.awall__circle {
+  display: block; width: 168px; height: 168px; margin-inline: auto;
+  border-radius: 50%; overflow: hidden;
+  border: 1px solid var(--line-strong); background: #0a0f18;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), 0 0 0 6px rgba(59, 130, 246, 0.04);
+  transition: transform 0.35s var(--ease), border-color 0.25s, box-shadow 0.25s;
+}
+.awall__item:hover .awall__circle {
+  transform: scale(1.06); border-color: rgba(124, 196, 255, 0.65);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 34px rgba(59, 130, 246, 0.28);
+}
+.awall__circle img { width: 100%; height: 100%; object-fit: cover; }
+.awall__item figcaption { margin-top: 0.75rem; font-size: 0.88rem; font-weight: 500; color: #c9d6ee; }
+.awall__credit { margin-top: 1.6rem; text-align: center; font-size: 0.68rem; color: var(--dim); }
+
+/* ------------------------------------------------------------
    Program bento
    ------------------------------------------------------------ */
 .bento {
@@ -1073,6 +1117,11 @@ details[open] .plus::after { transform: rotate(0); }
 
   .shots { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
   .videos { grid-template-columns: 1fr 1fr; }
+  .awall { gap: 1.3rem; }
+  .awall-section .h2 { white-space: normal; font-size: clamp(1.65rem, 7.2vw, 2.1rem); }
+  .awall__item { width: 116px; margin-right: 1.15rem; }
+  .awall__circle { width: 116px; height: 116px; }
+  .awall__item figcaption { font-size: 0.74rem; margin-top: 0.55rem; }
   .shot figcaption { font-size: 0.68rem; }
 
   .fit__grid { grid-template-columns: 1fr; }
