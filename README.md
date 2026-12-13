@@ -29,9 +29,11 @@ Then open <http://localhost:8100>.
 - **Artist wall** — "Our members have gotten placements with": two counter-scrolling rows of circular
   artist photos (Drake, Lil Wayne, Lil Baby, Young Thug, Gunna, Meek Mill, Kevin Gates, Migos,
   21 Savage, NBA YoungBoy), styled after cymatics.fm. Photos via Wikimedia Commons.
-- **Trophy case** — two RIAA platinum plaque mockups and three gold Grammy trophies, labelled as
-  member wins. All CSS/SVG (no borrowed artist artwork). Grammy silhouette path is public-domain
-  (Wikimedia Commons, CC0).
+- **Trophy wall** — real photos from plaque night: members holding RIAA platinum and gold plaques,
+  a Billboard No. 1 wall, and a Kevin Gates gold single, plus a three-Grammy shelf panel. The Grammy
+  silhouette path is public-domain (Wikimedia Commons, CC0); every other frame is a real photo.
+- **Community / The room** — retreat group photo with a Jaitoven placement quote and two mentorship
+  portraits. Photographed at the Academy.
 - **The Program** — seven-part bento: Vault, Placement Pipeline, Pro Technique Vault, weekly
   coaching, Verified Producer Network, Academy Lite, Content Creation Blueprint.
 - **Inside the Vault** — eight real Bricks Audio pack covers (Ultimate Bundle, All White Bricks 1–3,
@@ -69,6 +71,8 @@ enrollment form and show a toast.
 | Retreat film (modal) | same `hero.mp4` — change the `<video>` source in the `.film` block |
 | Member screenshots | `assets/reviews/*.jpg` (9:16 crops) |
 | Video review thumbs | `assets/video-reviews/<youtube-id>.jpg` (9:16 crops) |
+| Plaque-night photos | `assets/awards/*.jpg` (4:3 / 3:4 / square crops) |
+| Community photos | `assets/community/*.jpg` |
 
 The current hero is a cut from the retreat footage in `~/Desktop/retreat`. Re-encode with:
 
@@ -98,7 +102,8 @@ assets/
   video-reviews/ YouTube thumbnails
   vault/        Bricks Audio product covers
   artists/      placement artist portraits (Wikimedia Commons)
-  awards/       Grammy silhouette (Wikimedia Commons, CC0)
+  awards/       plaque-night and Billboard-wall photos + Grammy silhouette
+  community/    retreat and mentorship photos
   fonts/        woff2 files
   img/          favicon
 ```
@@ -108,7 +113,7 @@ assets/
 - Colours and type: near-black `#05070d`, blue `#3b82f6` / sky `#7cc4ff`, Inter Tight display,
   Inter body, JetBrains Mono labels.
 - Motion respects `prefers-reduced-motion`; the hero falls back to its poster.
-- `index.html` loads `css/site.css?v=4`; bump that number after CSS changes so deploys and local
+- `index.html` loads `css/site.css?v=5`; bump that number after CSS changes so deploys and local
   reloads don't serve a stale stylesheet.
 - Screenshots are the member's own submissions. Add the same "results vary" disclaimer wherever
   they're reused.
