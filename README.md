@@ -29,6 +29,12 @@ Then open <http://localhost:8100>.
 - **Artist wall** — "Our members have gotten placements with": two counter-scrolling rows of circular
   artist photos (Drake, Lil Wayne, Lil Baby, Young Thug, Gunna, Meek Mill, Kevin Gates, Migos,
   21 Savage, NBA YoungBoy), styled after cymatics.fm. Photos via Wikimedia Commons.
+- **Trophy case** — two RIAA platinum plaque mockups and three gold Grammy trophies, labelled as
+  member wins. All CSS/SVG (no borrowed artist artwork). Grammy silhouette path is public-domain
+  (Wikimedia Commons, CC0).
+- **Studio** — a cinematic band over a full-bleed FL Studio screen with three DAW photos
+  (FL Studio session, Logic mixdown, mixing console) and a live animated dB meter strip.
+  Photography via Unsplash.
 - **The Program** — seven-part bento: Vault, Placement Pipeline, Pro Technique Vault, weekly
   coaching, Verified Producer Network, Academy Lite, Content Creation Blueprint.
 - **Inside the Vault** — eight real Bricks Audio pack covers (Ultimate Bundle, All White Bricks 1–3,
@@ -95,6 +101,8 @@ assets/
   video-reviews/ YouTube thumbnails
   vault/        Bricks Audio product covers
   artists/      placement artist portraits (Wikimedia Commons)
+  studio/       FL Studio / Logic / console session photography (Unsplash)
+  awards/       Grammy silhouette (Wikimedia Commons, CC0)
   fonts/        woff2 files
   img/          favicon
 ```
@@ -104,6 +112,8 @@ assets/
 - Colours and type: near-black `#05070d`, blue `#3b82f6` / sky `#7cc4ff`, Inter Tight display,
   Inter body, JetBrains Mono labels.
 - Motion respects `prefers-reduced-motion`; the hero falls back to its poster.
+- `index.html` loads `css/site.css?v=3`; bump that number after CSS changes so deploys and local
+  reloads don't serve a stale stylesheet.
 - Screenshots are the member's own submissions. Add the same "results vary" disclaimer wherever
   they're reused.
 - Deploy as a static site (Vercel: `vercel --prod`).
