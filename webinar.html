@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Free Webinar — Bricks Academy</title>
 <meta name="description" content="Register free for Bricks' webinar: how to turn your beats into placements with major artists — the exact system he used to go from homeless to producing for Drake, Young Thug and Lil Baby." />
-<meta name="theme-color" content="#f4f4f4" />
+<meta name="theme-color" content="#05070d" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://bricksacademy-rho.vercel.app/webinar.html" />
 <meta property="og:title" content="Free Webinar — Bricks Academy" />
@@ -17,34 +17,57 @@
 <link rel="canonical" href="https://bricksacademy-rho.vercel.app/webinar.html" />
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="assets/fonts/InterTight-400_800-normal.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="assets/signup/bricks-plaque.jpg" as="image" imagesrcset="assets/signup/bricks-plaque-640.jpg 640w, assets/signup/bricks-plaque.jpg 1000w" imagesizes="(max-width: 900px) 100vw, 44vw" />
+<link rel="preload" href="assets/signup/bricks-plaque-dark.jpg" as="image" imagesrcset="assets/signup/bricks-plaque-dark-640.jpg 640w, assets/signup/bricks-plaque-dark.jpg 1000w" imagesizes="(max-width: 900px) 100vw, 44vw" />
 <link rel="stylesheet" href="css/fonts.css" />
 <link rel="stylesheet" href="css/site.css?v=8" />
-<link rel="stylesheet" href="css/webinar.css?v=2" />
+<link rel="stylesheet" href="css/webinar.css?v=4" />
 </head>
 <body class="page-webinar">
 <a class="skip" href="#signup">Skip to the webinar signup</a>
 
-<div class="so-top">
-  <header class="so-bar">
-    <div class="so-bar__inner">
-      <a class="so-wordmark" href="/" aria-label="Bricks Academy home">BRICKS<span>ACADEMY</span></a>
-      <nav class="so-nav" aria-label="Primary">
-        <a href="/">Home</a>
-        <a href="program.html#founder">About</a>
-        <a href="#placements">Placements</a>
-        <a href="#awards">Trophy wall</a>
-        <a class="so-nav__more" href="program.html">The Program</a>
-      </nav>
-    </div>
-  </header>
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="/" aria-label="Bricks Academy home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M6 4h13a7 7 0 0 1 4.2 12.6A7.5 7.5 0 0 1 19 30H6V4Z" fill="currentColor"/><path d="M11 9h7.5a2.5 2.5 0 0 1 0 5H11V9Zm0 10h7.8a2.8 2.8 0 1 1 0 5.6H11V19Z" fill="#05070d"/></svg>
+      </span>
+      <span class="brand__text">BRICKS<em>ACADEMY</em></span>
+    </a>
 
+    <nav class="nav__links" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="program.html#founder">About</a>
+      <a href="#placements">Placements</a>
+      <a href="#awards">Trophy wall</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="btn btn--primary btn--sm" href="program.html">The Program</a>
+    </div>
+
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="/">Home</a>
+    <a href="program.html#founder">About</a>
+    <a href="#placements">Placements</a>
+    <a href="#awards">Trophy wall</a>
+    <a href="program.html">The Program</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- SIGNUP HERO -->
   <section class="so-hero" id="signup" aria-labelledby="hero-title">
     <div class="so-hero__grid">
       <div class="so-media">
         <img
-          src="assets/signup/bricks-plaque.jpg"
-          srcset="assets/signup/bricks-plaque-640.jpg 640w, assets/signup/bricks-plaque.jpg 1000w"
+          src="assets/signup/bricks-plaque-dark.jpg"
+          srcset="assets/signup/bricks-plaque-dark-640.jpg 640w, assets/signup/bricks-plaque-dark.jpg 1000w"
           sizes="(max-width: 900px) 100vw, 44vw"
           width="1000" height="1202"
           alt="Bricks holding his RIAA plaque for Live Up To My Name, over 500,000 sold"
@@ -52,7 +75,8 @@
       </div>
 
       <div class="so-copy">
-        <h1 id="hero-title">Music Producer &amp;<br />Placement Mentor</h1>
+        <p class="eyebrow eyebrow--pill"><span class="dot"></span> Free Webinar · By Bricks</p>
+        <h1 id="hero-title">Music Producer &amp;<br />Placement <span class="grad">Mentor</span></h1>
         <p class="so-lede">
           Get My <strong>FREE</strong> Webinar Training On How To Get Your Beats Placed With Major
           Artists — the exact system I used to go from homeless to producing for
@@ -92,29 +116,7 @@
       </div>
     </div>
   </section>
-</div>
 
-<main id="main">
-
-  <!-- MAIN FILM -->
-  <section class="vsl" id="film" aria-label="The film">
-    <div class="vsl__glow" aria-hidden="true"></div>
-    <div class="wrap">
-      <header class="vsl__head">
-        <p class="eyebrow">Start here</p>
-        <h2 class="h3">Watch this before anything else.</h2>
-      </header>
-
-      <div class="vsl__frame">
-        <video class="vsl__video" src="assets/video/hero.mp4" poster="assets/video/hero-poster.jpg" preload="none" playsinline></video>
-        <button class="vsl__play" type="button" aria-label="Play the film">
-          <span class="vsl__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></span>
-          <span class="vsl__hint">Watch the film<small>Sound on</small></span>
-        </button>
-      </div>
-      <p class="vsl__caption">Inside the retreat — the sessions, the plaques and the producers in the room.</p>
-    </div>
-  </section>
 
   <!-- PROOF STRIP -->
   <section class="proof" id="proof" aria-label="Member results">

@@ -1,6 +1,6 @@
 # BRICKS ACADEMY
 
-Producer education brand for **Bricks** — free training signup on the home page, a webinar signup variant that keeps the proof sections, and the full program page behind them.
+Producer education brand for **Bricks** — free training signup on the home page, a dark webinar signup variant that keeps the proof sections, and the full program page behind them.
 
 Live at <https://bricksacademy-rho.vercel.app> · repo: <https://github.com/bricksplacements-code/bricksacademy>
 
@@ -24,7 +24,7 @@ Then open <http://localhost:8100>.
 | Page | What it is |
 | --- | --- |
 | `/` (`index.html`) | **Free Training signup** — light, single-screen opt-in page: wordmark + minimal nav, cutout of Bricks holding the 500,000-sold RIAA plaque, "Music Producer & Placement Mentor" headline, free video training offer, white email card with the amber "Get Free Training Now" button, placement credits, slim footer. |
-| `/webinar.html` | **Webinar signup variant** — the same light Sam Ovens-style signup top (headline, white email card, amber "Get Free Webinar Access Now" button, placement credits) followed by the dark proof sections only: main film / VSL, receipts marquee, artist wall, trophy wall, then a slim footer. Page ends after the trophy wall. |
+| `/webinar.html` | **Webinar signup variant** — dark page in the program page's palette and typography: wordmark bar, pill eyebrow, big tight Inter Tight headline with gradient accent, cutout of Bricks, dark glass email card with the blue "Get Free Webinar Access Now" button, placement credits. Below it: receipts marquee, artist wall, trophy wall, then the slim footer. No film section and no sections after the trophy wall. |
 | `/program.html` | The full long-form program page (dark, cinematic): main film / VSL, receipts marquee, artist wall, trophy wall, community, founder, the Program bento, Inside the Vault, curriculum, results, 160 video reviews, how it works, who it's for, FAQ. |
 
 The old long-form page used to live at `index.html`; it was renamed to `program.html` and the home page
@@ -34,6 +34,7 @@ was rebuilt as the simple signup page.
 
 Free training page: `index.html` + `css/signup.css` + `js/signup.js`.
 Webinar page: `webinar.html` + `css/webinar.css` (on top of `css/site.css`) + `js/signup.js` + `js/site.js`.
+Both pages share the same email form logic and `SIGNUP` config.
 
 - **Design** — light `#f4f4f4` page, `#fdfdfd` header and form card, near-black Inter Tight headline,
   amber `#eeaa14` CTA, grayscale placement wordmarks. Layout follows the Sam Ovens opt-in page:
@@ -65,12 +66,17 @@ Webinar page: `webinar.html` + `css/webinar.css` (on top of `css/site.css`) + `j
   On How To Get Your Beats Placed With Major Artists — the exact system I used to go from homeless to
   producing for Drake, Young Thug & Lil Baby."; CTA "Get Free Training Now"; credits "Placements with:
   Drake, Lil Wayne, Lil Baby, Young Thug, Gunna".
-- **Webinar variant** (`webinar.html`) — same top layout, offer reads "Get My FREE Webinar Training…",
-  CTA "Get Free Webinar Access Now", success state says the webinar access is on its way. Below the
-  light top: `#film` (VSL), `#proof` (receipts marquee), `#placements` (artist wall), `#awards` (trophy
-  wall), then the slim dark footer (`.wfoot`). The old dark hero and everything after the trophy wall
-  (community, founder, program, vault, curriculum, results, reviews, FAQ) are not included.
-  `js/site.js` is guarded for the sections that are absent from this page.
+- **Webinar variant** (`webinar.html`) — same email form, but the top uses the dark program-page design
+  language instead of the light Sam Ovens layout: fixed brand bar (reused `.nav` styles, hamburger on
+  mobile/tablet), `.eyebrow--pill`, the old `.hero__title` typography (Inter Tight 800, tight tracking,
+  gradient accent on "Mentor"), old `.hero__lede` copy colours, blue `.btn--primary`-style pill CTA on a
+  dark glass card, and mono sky credits label. The cutout is composited onto flat `#05070d`
+  (`bricks-plaque-dark.jpg` / `bricks-plaque-dark-640.jpg`), with the blue/violet glow kept on the
+  copy side so no rectangle seam shows. Below the hero: `#proof` (receipts marquee), `#placements`
+  (artist wall), `#awards` (trophy wall), then the slim dark footer (`.wfoot`). The "Start here" /
+  main-film section has been removed, and the community, founder, program, vault, curriculum,
+  results, reviews, FAQ and join sections are not included. `js/site.js` is guarded for the sections
+  that are absent from this page.
 
 ## Full program page (`program.html`)
 
@@ -105,9 +111,10 @@ Webinar page: `webinar.html` + `css/webinar.css` (on top of `css/site.css`) + `j
 
 | What | Where |
 | --- | --- |
-| Signup cutout | `assets/signup/bricks-plaque.jpg` + `bricks-plaque-640.jpg` |
+| Signup cutout (light home page) | `assets/signup/bricks-plaque.jpg` + `bricks-plaque-640.jpg` |
+| Signup cutout (dark webinar page) | `assets/signup/bricks-plaque-dark.jpg` + `bricks-plaque-dark-640.jpg` |
 | Signup social image | `assets/signup/og.jpg` |
-| Webinar social image | `assets/signup/og-webinar.jpg` |
+| Webinar social image | `assets/signup/og-webinar.jpg` (regenerate from the dark hero) |
 | Hero video | `assets/video/hero.mp4` (16:9, muted-friendly, ~20s loop) |
 | Hero poster | `assets/video/hero-poster.jpg` |
 | Main film / VSL | `assets/video/hero.mp4` — swap the `src` in the `.vsl__frame` video for your sales video |
@@ -134,18 +141,18 @@ Each card is a `<button class="video" data-video="YOUTUBE_ID">` in `program.html
 
 ```
 index.html        Free Training signup page (home)
-webinar.html      Webinar signup top + film, receipts, artist wall, trophy wall
+webinar.html      Webinar signup hero + receipts, artist wall, trophy wall
 program.html      Full long-form program page
 css/
   fonts.css       local @font-face (Inter, Inter Tight, JetBrains Mono)
   signup.css      signup page layout, opt-in card, responsive
-  webinar.css     light signup top (.so-*) for webinar.html + slim footer (.wfoot)
+  webinar.css     dark signup hero (.so-hero/.so-*) for webinar.html + slim footer (.wfoot)
   site.css        dark program tokens, layout, sections, responsive, reduced motion
 js/
   signup.js       email capture for index.html + webinar.html
   site.js         webinar/program: film, reveal, marquee, video lightbox (guarded)
 assets/
-  signup/         cutout portrait + social images (og.jpg, og-webinar.jpg)
+  signup/         cutouts (light + dark) + social images (og.jpg, og-webinar.jpg)
   video/          hero.mp4 + poster
   reviews/        member screenshots
   video-reviews/  YouTube thumbnails
@@ -160,9 +167,9 @@ assets/
 
 ## Notes
 
-- Signup page palette: `#f4f4f4` background, `#fdfdfd` surfaces, `#070708` ink, `#eeaa14` amber CTA.
-  Program page palette: near-black `#05070d`, blue `#3b82f6` / sky `#7cc4ff`, Inter Tight display,
-  Inter body, JetBrains Mono labels.
+- Home signup page palette: `#f4f4f4` background, `#fdfdfd` surfaces, `#070708` ink, `#eeaa14` amber CTA.
+  Webinar page + program page palette: near-black `#05070d`, blue `#3b82f6` / sky `#7cc4ff`,
+  Inter Tight display, Inter body, JetBrains Mono labels.
 - Motion respects `prefers-reduced-motion`; the program page hero falls back to its poster.
 - Pages cache-bust their CSS/JS with `?v=` query strings; bump the version after editing a file so
   deploys and local reloads don't serve a stale copy.
