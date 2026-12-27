@@ -28,27 +28,31 @@ if (
 
 /* ---------- sticky nav ---------- */
 const nav = $("#nav");
-const onScroll = () => nav.classList.toggle("is-stuck", window.scrollY > 24);
-onScroll();
-window.addEventListener("scroll", onScroll, { passive: true });
+if (nav) {
+  const onScroll = () => nav.classList.toggle("is-stuck", window.scrollY > 24);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
 
 /* ---------- mobile menu ---------- */
 const toggle = $(".nav__toggle");
 const menu = $("#mobile-menu");
-const setMenu = (open) => {
-  toggle.setAttribute("aria-expanded", String(open));
-  toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  menu.hidden = !open;
-  document.body.classList.toggle("menu-open", open);
-};
-toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
-$$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") setMenu(false);
-});
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 1024 && toggle.getAttribute("aria-expanded") === "true") setMenu(false);
-});
+if (toggle && menu) {
+  const setMenu = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.hidden = !open;
+    document.body.classList.toggle("menu-open", open);
+  };
+  toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  $$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") setMenu(false);
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1024 && toggle.getAttribute("aria-expanded") === "true") setMenu(false);
+  });
+}
 
 /* ---------- marquee: duplicate content for a seamless loop ---------- */
 $$("[data-marquee]").forEach((wrap) => {
@@ -126,23 +130,25 @@ if ("IntersectionObserver" in window && !reduceMotion) {
 /* ---------- film modal ---------- */
 const film = $(".film");
 const filmVideo = $(".film__video");
-const openFilm = () => {
-  film.hidden = false;
-  document.body.classList.add("film-open");
-  filmVideo.currentTime = 0;
-  filmVideo.play().catch(() => {});
-  $(".film__close").focus();
-};
-const closeFilm = () => {
-  film.hidden = true;
-  document.body.classList.remove("film-open");
-  filmVideo.pause();
-};
-$$("[data-open-film]").forEach((btn) => btn.addEventListener("click", openFilm));
-$$("[data-close-film]").forEach((btn) => btn.addEventListener("click", closeFilm));
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !film.hidden) closeFilm();
-});
+if (film && filmVideo) {
+  const openFilm = () => {
+    film.hidden = false;
+    document.body.classList.add("film-open");
+    filmVideo.currentTime = 0;
+    filmVideo.play().catch(() => {});
+    $(".film__close").focus();
+  };
+  const closeFilm = () => {
+    film.hidden = true;
+    document.body.classList.remove("film-open");
+    filmVideo.pause();
+  };
+  $$("[data-open-film]").forEach((btn) => btn.addEventListener("click", openFilm));
+  $$("[data-close-film]").forEach((btn) => btn.addEventListener("click", closeFilm));
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !film.hidden) closeFilm();
+  });
+}
 
 /* ---------- main film (video sales letter) ---------- */
 const vsl = $(".vsl");
@@ -161,26 +167,28 @@ if (vsl) {
 /* ---------- video review lightbox ---------- */
 const player = $(".player");
 const playerFrame = $("[data-player-frame]");
-const openPlayer = (id, name) => {
-  playerFrame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1" title="Video review: ${name}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-  player.hidden = false;
-  document.body.classList.add("film-open");
-  $(".player__close").focus();
-};
-const closePlayer = () => {
-  player.hidden = true;
-  playerFrame.innerHTML = "";
-  document.body.classList.remove("film-open");
-};
-$$(".video[data-video]").forEach((card) => {
-  card.addEventListener("click", () => {
-    openPlayer(card.dataset.video, $("strong", card)?.textContent || "Bricks Academy");
+if (player && playerFrame) {
+  const openPlayer = (id, name) => {
+    playerFrame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1" title="Video review: ${name}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    player.hidden = false;
+    document.body.classList.add("film-open");
+    $(".player__close").focus();
+  };
+  const closePlayer = () => {
+    player.hidden = true;
+    playerFrame.innerHTML = "";
+    document.body.classList.remove("film-open");
+  };
+  $$(".video[data-video]").forEach((card) => {
+    card.addEventListener("click", () => {
+      openPlayer(card.dataset.video, $("strong", card)?.textContent || "Bricks Academy");
+    });
   });
-});
-$$("[data-close-player]").forEach((el) => el.addEventListener("click", closePlayer));
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !player.hidden) closePlayer();
-});
+  $$("[data-close-player]").forEach((el) => el.addEventListener("click", closePlayer));
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !player.hidden) closePlayer();
+  });
+}
 
 /* ---------- avatars ---------- */
 $$(".avatar[data-initials]").forEach((el) => {

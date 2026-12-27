@@ -1,0 +1,468 @@
+/* ============================================================
+   BRICKS ACADEMY — Webinar page
+   Light "Sam Ovens style" signup top (prefix .so-*) sitting above
+   the dark proof sections from site.css. Loaded after site.css.
+   ============================================================ */
+
+.so-top {
+  --so-bg: #f4f4f4;
+  --so-surface: #fdfdfd;
+  --so-ink: #070708;
+  --so-ink-soft: #29292e;
+  --so-muted: #6b6b71;
+  --so-amber: #eeaa14;
+  --so-amber-hi: #f7b61f;
+  --so-amber-lo: #e09b0a;
+  --so-gutter: clamp(1.25rem, 4.5vw, 4.25rem);
+  --so-header-h: 92px;
+  --so-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --so-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  position: relative;
+  z-index: 2;
+  background: var(--so-bg);
+  color: var(--so-ink);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.so-top [hidden] { display: none !important; }
+.so-top a { color: inherit; text-decoration: none; }
+.so-top :focus-visible { outline: 3px solid #17171a; outline-offset: 2px; border-radius: 3px; }
+.so-top ::selection { background: rgba(238, 170, 20, 0.35); color: #000; }
+
+/* ------------------------------------------------------------
+   Top bar
+   ------------------------------------------------------------ */
+.so-bar {
+  background: var(--so-surface);
+  border-bottom: 1px solid rgba(10, 10, 11, 0.05);
+}
+
+.so-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: var(--so-header-h);
+  padding: 0.6rem var(--so-gutter);
+}
+
+.so-wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--so-display);
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--so-ink);
+}
+.so-wordmark span {
+  margin-left: 0.36em;
+  font-weight: 300;
+  letter-spacing: 0.015em;
+}
+
+.so-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.7vw, 2.5rem);
+}
+.so-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0;
+  font-size: 0.98rem;
+  color: #17171a;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.so-nav a:hover {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* anchor targets sit below the non-sticky light header */
+.page-webinar main [id] { scroll-margin-top: 0; }
+
+/* ------------------------------------------------------------
+   Signup hero
+   ------------------------------------------------------------ */
+.so-hero { background: var(--so-bg); }
+
+.so-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 5vw, 5.25rem);
+  align-items: stretch;
+  max-width: 1480px;
+  min-height: calc(100svh - var(--so-header-h) - 1px);
+  margin-inline: auto;
+  padding-inline: var(--so-gutter);
+}
+
+.so-media {
+  align-self: end;
+  display: flex;
+  justify-content: flex-start;
+  min-width: 0;
+}
+.so-media img {
+  width: 100%;
+  max-width: 640px;
+  margin-bottom: -1px;
+  user-select: none;
+}
+
+.so-copy {
+  align-self: center;
+  max-width: 660px;
+  padding: clamp(1.75rem, 4.5vh, 3.4rem) 0;
+}
+
+.so-copy h1 {
+  margin: 0;
+  font-family: var(--so-display);
+  font-size: clamp(2.45rem, 4.35vw, 4.05rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #040405;
+}
+
+.so-lede {
+  margin: clamp(1rem, 2.4vh, 1.65rem) 0 0;
+  max-width: 35em;
+  font-size: clamp(1.04rem, 1.32vw, 1.22rem);
+  line-height: 1.55;
+  color: var(--so-ink-soft);
+}
+.so-lede strong { font-weight: 700; color: #000; }
+
+/* ------------------------------------------------------------
+   Webinar opt-in card
+   ------------------------------------------------------------ */
+.so-form {
+  margin-top: clamp(1.35rem, 3.2vh, 2.1rem);
+  max-width: 600px;
+}
+
+.so-form__card {
+  background: var(--so-surface);
+  border-radius: 6px;
+  padding: clamp(1.35rem, 2.6vw, 2.1rem);
+  box-shadow: 0 1px 0 rgba(10, 10, 11, 0.04), 0 26px 48px -34px rgba(10, 10, 11, 0.38);
+}
+
+.so-form label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #111113;
+}
+.so-form label span { color: #a06a00; }
+
+.so-form input[type="email"] {
+  display: block;
+  width: 100%;
+  height: 54px;
+  padding: 0 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--so-ink);
+  background: #fff;
+  border: 1px solid #c7c5c0;
+  border-radius: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.so-form input[type="email"]::placeholder { color: #86868c; opacity: 1; }
+.so-form input[type="email"]::-webkit-contacts-auto-fill-button,
+.so-form input[type="email"]::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  display: none !important;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+.so-form input[type="email"]::-ms-reveal,
+.so-form input[type="email"]::-ms-clear { display: none; }
+.so-form input[type="email"]:hover { border-color: #a9a7a2; }
+.so-form input[type="email"]:focus {
+  outline: none;
+  border-color: var(--so-amber-lo);
+  box-shadow: 0 0 0 3px rgba(238, 170, 20, 0.3);
+}
+.so-form input[type="email"][aria-invalid="true"] {
+  border-color: #b8342a;
+  box-shadow: 0 0 0 3px rgba(184, 52, 42, 0.16);
+}
+
+.so-error {
+  margin: 0.5rem 0 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #a92a20;
+}
+
+.so-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 60px;
+  margin-top: 1.05rem;
+  padding: 0.85rem 1.2rem;
+  font-family: var(--so-display);
+  font-size: clamp(1.08rem, 1.45vw, 1.26rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  color: #1c1200;
+  text-align: center;
+  background: var(--so-amber);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 12px 24px -16px rgba(180, 118, 0, 0.85);
+  transition: background-color 0.15s, transform 0.12s, box-shadow 0.15s;
+  touch-action: manipulation;
+}
+.so-btn:hover { background: var(--so-amber-hi); }
+.so-btn:active { background: var(--so-amber-lo); transform: translateY(1px); }
+.so-btn[disabled] { opacity: 0.72; cursor: progress; transform: none; }
+
+.so-fine {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--so-muted);
+}
+
+.so-done {
+  background: var(--so-surface);
+  border-radius: 6px;
+  padding: clamp(1.6rem, 3vw, 2.2rem) clamp(1.35rem, 2.6vw, 2.1rem) 1.4rem;
+  box-shadow: 0 1px 0 rgba(10, 10, 11, 0.04), 0 26px 48px -34px rgba(10, 10, 11, 0.38);
+  text-align: center;
+}
+.so-done:focus { outline: none; }
+.so-check {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: #fcefd2;
+  color: #8a5a00;
+}
+.so-check svg { width: 27px; height: 27px; }
+.so-done h2 {
+  margin: 0;
+  font-family: var(--so-display);
+  font-size: 1.72rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.so-done p {
+  margin: 0.55rem auto 0;
+  max-width: 36ch;
+  color: var(--so-ink-soft);
+  font-size: 0.98rem;
+}
+.so-done p strong { color: #000; overflow-wrap: anywhere; }
+.so-again {
+  min-height: 44px;
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  font-size: 0.86rem;
+  color: var(--so-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.so-again:hover { color: #000; }
+
+/* ------------------------------------------------------------
+   Placement credits
+   ------------------------------------------------------------ */
+.so-cred { margin-top: clamp(1.4rem, 3.3vh, 2.15rem); }
+
+.so-cred__label {
+  margin: 0 0 0.65rem;
+  font-family: var(--so-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #6b6b71;
+}
+
+.so-cred__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem clamp(0.7rem, 1.2vw, 1.2rem);
+}
+.so-cred__list li {
+  font-family: var(--so-display);
+  font-size: clamp(0.82rem, 1.15vw, 1.12rem);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: #75757b;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------
+   Entry motion (transform only — content is never left hidden)
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  .so-copy > * { animation: so-rise 0.7s cubic-bezier(0.22, 0.7, 0.25, 1) both; }
+  .so-copy > *:nth-child(2) { animation-delay: 70ms; }
+  .so-copy > *:nth-child(3) { animation-delay: 140ms; }
+  .so-copy > *:nth-child(4) { animation-delay: 210ms; }
+  .so-media img { animation: so-rise 0.85s cubic-bezier(0.22, 0.7, 0.25, 1) 120ms both; }
+  @keyframes so-rise {
+    from { transform: translateY(12px); }
+    to { transform: none; }
+  }
+}
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+@media (max-width: 1120px) {
+  .so-cred__list { column-gap: 1.05rem; }
+}
+
+@media (max-width: 900px) {
+  .so-top { --so-header-h: 68px; }
+
+  .so-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-inline: var(--so-gutter);
+    column-gap: 0;
+  }
+
+  .so-copy {
+    order: 1;
+    align-self: start;
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+    padding: clamp(1.35rem, 4vw, 2.5rem) 0 0;
+  }
+  .so-copy h1 { font-size: clamp(2.2rem, 6.6vw, 3.5rem); }
+  .so-lede { max-width: 40em; }
+
+  .so-media {
+    order: 2;
+    justify-content: center;
+    margin-top: clamp(1.2rem, 4vw, 2.25rem);
+    margin-inline: calc(var(--so-gutter) * -1);
+  }
+  .so-media img {
+    width: min(100%, 560px);
+    max-width: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .so-nav a:not(.so-nav__more) { display: none; }
+  .so-nav { gap: 0; }
+}
+
+@media (max-width: 560px) {
+  .so-copy { padding-top: 1.35rem; }
+  .so-copy h1 { font-size: clamp(2.05rem, 10.2vw, 3rem); }
+  .so-lede { font-size: 1rem; line-height: 1.52; }
+  .so-form__card { padding: 1.2rem 1.05rem 1.15rem; }
+  .so-form input[type="email"] { height: 54px; font-size: 16px; }
+  .so-btn { min-height: 58px; font-size: 1.1rem; padding-inline: 0.8rem; }
+  .so-cred__list { gap: 0.2rem 0.95rem; }
+  .so-cred__list li { font-size: 1.02rem; }
+  .so-media img { width: 100%; }
+}
+
+@media (max-width: 360px) {
+  .so-copy h1 { font-size: 2rem; }
+  .so-wordmark { font-size: 1.22rem; }
+  .so-nav a { font-size: 0.92rem; }
+}
+
+@media (hover: none) {
+  .so-nav a:hover { text-decoration: none; color: inherit; }
+}
+
+/* ------------------------------------------------------------
+   Slim dark footer (page ends after the trophy wall)
+   ------------------------------------------------------------ */
+.wfoot {
+  background: #04060b;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 0.8rem;
+}
+.wfoot__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 0.55rem 0 calc(0.55rem + env(safe-area-inset-bottom));
+}
+.wfoot__brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: "Inter Tight", "Inter", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.wfoot__brand span { margin-left: 0.36em; font-weight: 300; letter-spacing: 0.015em; }
+.wfoot__copy { margin: 0; }
+.wfoot nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.4rem;
+}
+.wfoot nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.wfoot nav a:hover { color: var(--text); }
+.wfoot nav a[aria-current="page"] { color: var(--text); }
+
+@media (max-width: 640px) {
+  .wfoot__inner { justify-content: flex-start; padding-top: 0.3rem; }
+  .wfoot__copy { display: none; }
+}

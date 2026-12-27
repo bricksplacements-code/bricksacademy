@@ -1,75 +1,81 @@
 /* ============================================================
-   BRICKS ACADEMY — Free Training signup
-   Email capture for the free training page.
+   BRICKS ACADEMY — Email capture (home + webinar pages)
    ============================================================ */
+(() => {
+  "use strict";
 
-/*
-  Connect the form to your email tool (Formspree, Kit/ConvertKit, Beehiiv,
-  Mailchimp, Skool, etc.) by pasting its action URL below. Emails are POSTed
-  as form data with an `email` field.
+  /*
+    Connect the forms to your email tool (Formspree, Kit/ConvertKit, Beehiiv,
+    Mailchimp, Skool, etc.) by pasting its action URL below. Emails are POSTed
+    as form data with an `email` field. Shared by index.html and webinar.html.
 
-  Leave `endpoint` empty while testing: signups are still validated and stored
-  in this browser's localStorage under `bricks-free-training`.
-*/
-const SIGNUP = {
-  endpoint: "",
-  // Optional: URL of the free training video/page to reveal after signup.
-  trainingUrl: "",
-  storageKey: "bricks-free-training",
-};
+    Leave `endpoint` empty while testing: signups are still validated and stored
+    in this browser's localStorage under `bricks-free-training`.
+  */
+  const SIGNUP = {
+    endpoint: "",
+    // Optional: URL of the free training / webinar to reveal after signup.
+    trainingUrl: "",
+    storageKey: "bricks-free-training",
+  };
 
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-/* ---------- year ---------- */
-$$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+  /* ---------- year ---------- */
+  $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-/* ---------- signup form ---------- */
-const form = $("#signup-form");
-const emailInput = $("#email");
-const errorEl = $("#email-error");
-const doneEl = $("#signup-done");
-const submitBtn = $("#signup-submit");
-const trainingLink = $("[data-training-link]");
+  /* ---------- signup form ---------- */
+  const form = $("#signup-form");
+  const emailInput = $("#email");
+  const errorEl = $("#email-error");
+  const doneEl = $("#signup-done");
+  const submitBtn = $("#signup-submit");
+  const trainingLink = $("[data-training-link]");
+  const submitLabel = submitBtn ? submitBtn.textContent : "";
 
-const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+  if (!form || !emailInput || !errorEl || !doneEl || !submitBtn) return;
 
-const showError = (message) => {
-  errorEl.textContent = message;
-  errorEl.hidden = false;
-  emailInput.setAttribute("aria-invalid", "true");
-};
+  const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
 
-const clearError = () => {
-  errorEl.hidden = true;
-  emailInput.removeAttribute("aria-invalid");
-};
+  const showError = (message) => {
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+    emailInput.setAttribute("aria-invalid", "true");
+  };
 
-const storeLocally = (email) => {
-  try {
-    const list = JSON.parse(localStorage.getItem(SIGNUP.storageKey) || "[]");
-    const entries = Array.isArray(list) ? list : [];
-    entries.push({ email, at: new Date().toISOString() });
-    localStorage.setItem(SIGNUP.storageKey, JSON.stringify(entries));
-  } catch {
-    /* storage can be blocked in private mode — the endpoint still gets the lead */
-  }
-};
+  const clearError = () => {
+    errorEl.hidden = true;
+    emailInput.removeAttribute("aria-invalid");
+  };
 
-const showSuccess = (email) => {
-  $("[data-signup-email]", doneEl).textContent = email;
-  if (SIGNUP.trainingUrl) {
-    trainingLink.href = SIGNUP.trainingUrl;
-    trainingLink.hidden = false;
-  } else {
-    trainingLink.hidden = true;
-  }
-  form.hidden = true;
-  doneEl.hidden = false;
-  doneEl.focus({ preventScroll: false });
-};
+  const storeLocally = (email) => {
+    try {
+      const list = JSON.parse(localStorage.getItem(SIGNUP.storageKey) || "[]");
+      const entries = Array.isArray(list) ? list : [];
+      entries.push({ email, at: new Date().toISOString() });
+      localStorage.setItem(SIGNUP.storageKey, JSON.stringify(entries));
+    } catch {
+      /* storage can be blocked in private mode — the endpoint still gets the lead */
+    }
+  };
 
-if (form) {
+  const showSuccess = (email) => {
+    const emailSlot = $("[data-signup-email]", doneEl);
+    if (emailSlot) emailSlot.textContent = email;
+    if (trainingLink) {
+      if (SIGNUP.trainingUrl) {
+        trainingLink.href = SIGNUP.trainingUrl;
+        trainingLink.hidden = false;
+      } else {
+        trainingLink.hidden = true;
+      }
+    }
+    form.hidden = true;
+    doneEl.hidden = false;
+    doneEl.focus({ preventScroll: false });
+  };
+
   emailInput.addEventListener("input", () => {
     if (!errorEl.hidden) clearError();
   });
@@ -90,7 +96,6 @@ if (form) {
     }
     clearError();
 
-    const originalLabel = submitBtn.textContent;
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending…";
 
@@ -109,21 +114,21 @@ if (form) {
       showSuccess(email);
     } catch (error) {
       submitBtn.disabled = false;
-      submitBtn.textContent = originalLabel;
+      submitBtn.textContent = submitLabel;
       showError("Something went wrong on our end. Please try again.");
     }
   });
-}
 
-/* ---------- reset (use a different email) ---------- */
-$$("[data-signup-reset]").forEach((btn) =>
-  btn.addEventListener("click", () => {
-    doneEl.hidden = true;
-    form.hidden = false;
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Get Free Training Now";
-    emailInput.value = "";
-    clearError();
-    emailInput.focus();
-  })
-);
+  /* ---------- reset (use a different email) ---------- */
+  $$("[data-signup-reset]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      doneEl.hidden = true;
+      form.hidden = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitLabel;
+      emailInput.value = "";
+      clearError();
+      emailInput.focus();
+    })
+  );
+})();
