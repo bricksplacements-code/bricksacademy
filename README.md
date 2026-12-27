@@ -1,6 +1,6 @@
 # BRICKS ACADEMY
 
-Producer education brand for **Bricks** — free training signup on the home page, a dark webinar signup variant that keeps the proof sections, and the full program page behind them.
+Producer education brand for **Bricks** — free class signup on the home page, a dark webinar/class signup variant that keeps the proof sections, and the full program page behind them.
 
 Live at <https://bricksacademy-rho.vercel.app> · repo: <https://github.com/bricksplacements-code/bricksacademy>
 
@@ -23,8 +23,8 @@ Then open <http://localhost:8100>.
 
 | Page | What it is |
 | --- | --- |
-| `/` (`index.html`) | **Free Training signup** — light, single-screen opt-in page: wordmark + minimal nav, cutout of Bricks holding the 500,000-sold RIAA plaque, "Music Producer & Placement Mentor" headline, free video training offer, white email card with the amber "Get Free Training Now" button, placement credits, slim footer. |
-| `/webinar.html` | **Webinar signup variant** — dark page in the program page's palette and typography: wordmark bar, pill eyebrow, big tight Inter Tight headline with gradient accent, cutout of Bricks, dark glass email card with the blue "Get Free Webinar Access Now" button, placement credits. Below it: receipts marquee, artist wall, trophy wall, then the slim footer. No film section and no sections after the trophy wall. |
+| `/` (`index.html`) | **Free Class signup** — light, single-screen opt-in page: wordmark + minimal nav, cutout of Bricks holding the 500,000-sold RIAA plaque, "Get Paid To Make Beats." headline, free class offer (selling beats + placements), white email card with the larger amber "Sign Up For The Free Class" button, placement credits, slim footer. |
+| `/webinar.html` | **Dark class signup variant** — dark page in the program page's palette and typography: wordmark bar, "Free Class · By Bricks" pill eyebrow, "Get Paid To Make Beats." Inter Tight headline with gradient accent on "Paid", cutout of Bricks, dark glass email card with the larger blue "Sign Up For The Free Class" button, placement credits. Below it: receipts marquee, artist wall, trophy wall, then the slim footer. No film section and no sections after the trophy wall. |
 | `/program.html` | The full long-form program page (dark, cinematic): main film / VSL, receipts marquee, artist wall, trophy wall, community, founder, the Program bento, Inside the Vault, curriculum, results, 160 video reviews, how it works, who it's for, FAQ. |
 
 The old long-form page used to live at `index.html`; it was renamed to `program.html` and the home page
@@ -32,8 +32,8 @@ was rebuilt as the simple signup page.
 
 ## Signup pages — how they work
 
-Free training page: `index.html` + `css/signup.css` + `js/signup.js`.
-Webinar page: `webinar.html` + `css/webinar.css` (on top of `css/site.css`) + `js/signup.js` + `js/site.js`.
+Free class page: `index.html` + `css/signup.css` + `js/signup.js`.
+Dark class page: `webinar.html` + `css/webinar.css` (on top of `css/site.css`) + `js/signup.js` + `js/site.js`.
 Both pages share the same email form logic and `SIGNUP` config.
 
 - **Design** — light `#f4f4f4` page, `#fdfdfd` header and form card, near-black Inter Tight headline,
@@ -44,8 +44,8 @@ Both pages share the same email form logic and `SIGNUP` config.
   Background removed from the original photo, cutout composited onto flat `#f4f4f4` so it melts
   into the page background. If you change the page background colour, re-composite the photo on the
   new colour (or swap in a transparent PNG/WebP) or the rectangle will show.
-- **Social image** — `assets/signup/og.jpg` (free training) and `assets/signup/og-webinar.jpg` (webinar),
-  both 1200×630. Regenerate after layout/copy changes.
+- **Social image** — `assets/signup/og.jpg` (light free class page) and `assets/signup/og-webinar.jpg`
+  (dark class page), both 1200×630. Regenerate after layout/copy changes.
 - **Email form** — configured at the top of `js/signup.js`:
 
   ```js
@@ -62,15 +62,16 @@ Both pages share the same email form logic and `SIGNUP` config.
   sent). When `endpoint` is set, the email is POSTed as form data (`email` field) and the success state
   only shows after a 2xx response. Set `trainingUrl` to reveal a button linking to the training /
   webinar after signup.
-- **Copy to review** — headline "Music Producer & Placement Mentor"; offer "Get My FREE Video Training
-  On How To Get Your Beats Placed With Major Artists — the exact system I used to go from homeless to
-  producing for Drake, Young Thug & Lil Baby."; CTA "Get Free Training Now"; credits "Placements with:
-  Drake, Lil Wayne, Lil Baby, Young Thug, Gunna".
-- **Webinar variant** (`webinar.html`) — same email form, but the top uses the dark program-page design
-  language instead of the light Sam Ovens layout: fixed brand bar (reused `.nav` styles, hamburger on
-  mobile/tablet), `.eyebrow--pill`, the old `.hero__title` typography (Inter Tight 800, tight tracking,
-  gradient accent on "Mentor"), old `.hero__lede` copy colours, blue `.btn--primary`-style pill CTA on a
-  dark glass card, and mono sky credits label. The cutout is composited onto flat `#05070d`
+- **Copy to review** — headline "Get Paid To Make Beats."; offer "Get My FREE Class On How To Sell Your
+  Beats, Get Placements With Major Artists, And Turn Making Beats Into Real Income — the exact system
+  I used to go from homeless to producing for Drake, Young Thug & Lil Baby."; CTA "Sign Up For The Free
+  Class" (larger 64px / 60px pill, 1.34rem light / 1.3rem dark); credits "Placements with: Drake, Lil Wayne, Lil Baby,
+  Young Thug, Gunna".
+- **Dark class variant** (`webinar.html`) — same email form and offer copy, but the top uses the dark
+  program-page design language instead of the light Sam Ovens layout: fixed brand bar (reused `.nav`
+  styles, hamburger on mobile/tablet), "Free Class · By Bricks" `.eyebrow--pill`, Inter Tight 800
+  headline with the tight tracking and gradient accent on "Paid", old `.hero__lede` copy colours,
+  blue `.btn--primary`-style pill CTA on a dark glass card, and mono sky credits label. The cutout is composited onto flat `#05070d`
   (`bricks-plaque-dark.jpg` / `bricks-plaque-dark-640.jpg`), with the blue/violet glow kept on the
   copy side so no rectangle seam shows. Below the hero: `#proof` (receipts marquee), `#placements`
   (artist wall), `#awards` (trophy wall), then the slim dark footer (`.wfoot`). The "Start here" /
@@ -114,7 +115,7 @@ Both pages share the same email form logic and `SIGNUP` config.
 | Signup cutout (light home page) | `assets/signup/bricks-plaque.jpg` + `bricks-plaque-640.jpg` |
 | Signup cutout (dark webinar page) | `assets/signup/bricks-plaque-dark.jpg` + `bricks-plaque-dark-640.jpg` |
 | Signup social image | `assets/signup/og.jpg` |
-| Webinar social image | `assets/signup/og-webinar.jpg` (regenerate from the dark hero) |
+| Dark class social image | `assets/signup/og-webinar.jpg` (regenerate from the dark hero) |
 | Hero video | `assets/video/hero.mp4` (16:9, muted-friendly, ~20s loop) |
 | Hero poster | `assets/video/hero-poster.jpg` |
 | Main film / VSL | `assets/video/hero.mp4` — swap the `src` in the `.vsl__frame` video for your sales video |
@@ -140,12 +141,12 @@ Each card is a `<button class="video" data-video="YOUTUBE_ID">` in `program.html
 ## Structure
 
 ```
-index.html        Free Training signup page (home)
-webinar.html      Webinar signup hero + receipts, artist wall, trophy wall
+index.html        Free Class signup page (home)
+webinar.html      Dark class signup hero + receipts, artist wall, trophy wall
 program.html      Full long-form program page
 css/
   fonts.css       local @font-face (Inter, Inter Tight, JetBrains Mono)
-  signup.css      signup page layout, opt-in card, responsive
+  signup.css      light class signup page layout, opt-in card, responsive
   webinar.css     dark signup hero (.so-hero/.so-*) for webinar.html + slim footer (.wfoot)
   site.css        dark program tokens, layout, sections, responsive, reduced motion
 js/

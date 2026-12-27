@@ -174,11 +174,11 @@
   justify-content: center;
   gap: 0.5rem;
   width: 100%;
-  min-height: 58px;
-  margin-top: 1.05rem;
+  min-height: 64px;
+  margin-top: 1.15rem;
   padding: 0.95rem 1.4rem;
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: clamp(1rem, 1.2vw, 1.06rem);
+  font-size: clamp(1.08rem, 1.5vw, 1.3rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.15;
@@ -352,7 +352,7 @@
   .so-lede { font-size: 1rem; line-height: 1.58; }
   .so-form__card { padding: 1.2rem 1.05rem 1.15rem; }
   .so-form input[type="email"] { height: 56px; font-size: 16px; }
-  .so-btn { min-height: 58px; }
+  .so-btn { min-height: 60px; font-size: 1.1rem; padding-inline: 1rem; }
   .so-cred__list { gap: 0.2rem 0.95rem; }
   .so-cred__list li { font-size: 1.02rem; }
 }

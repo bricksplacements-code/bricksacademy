@@ -241,11 +241,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   justify-content: center;
   gap: 0.5rem;
   width: 100%;
-  min-height: 60px;
-  margin-top: 1.05rem;
-  padding: 0.85rem 1.2rem;
+  min-height: 64px;
+  margin-top: 1.1rem;
+  padding: 0.95rem 1.2rem;
   font-family: var(--font-display);
-  font-size: clamp(1.08rem, 1.45vw, 1.26rem);
+  font-size: clamp(1.1rem, 1.55vw, 1.34rem);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.005em;
@@ -480,7 +480,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero__lede { font-size: 1rem; line-height: 1.52; }
   .optin__form { padding: 1.2rem 1.05rem 1.15rem; }
   .optin input[type="email"] { height: 54px; font-size: 16px; }
-  .optin__btn { min-height: 58px; font-size: 1.1rem; padding-inline: 0.8rem; }
+  .optin__btn { min-height: 60px; font-size: 1.12rem; padding-inline: 0.8rem; }
   .cred__list { gap: 0.2rem 0.95rem; }
   .cred__list li { font-size: 1.02rem; }
   .hero__media img { width: 100%; }
