@@ -1,8 +1,6 @@
 # BRICKS ACADEMY
 
-Sales site for **Producer Pathway VIP** and **Bricks Academy** — built to borrow the structure of
-[editingevolution.com](https://www.editingevolution.com/) (cinematic video hero, proof, offer,
-sprint, reviews, who-it's-for, FAQ) with Bricks' own brand, content and real results.
+Producer education brand for **Bricks** — free training signup on the home page, full program page behind it.
 
 Live at <https://bricksacademy-rho.vercel.app> · repo: <https://github.com/bricksplacements-code/bricksacademy>
 
@@ -13,7 +11,7 @@ repo and Vercel project, so deploying this site does not touch the old one.
 
 ## Run it
 
-No build step, no dependencies. Fonts, video and review screenshots are bundled locally.
+No build step, no dependencies. Fonts, images and video are bundled locally.
 
 ```bash
 python3 -m http.server 8100
@@ -21,7 +19,50 @@ python3 -m http.server 8100
 
 Then open <http://localhost:8100>.
 
-## What's inside
+## Pages
+
+| Page | What it is |
+| --- | --- |
+| `/` (`index.html`) | **Free Training signup** — light, single-screen opt-in page: wordmark + minimal nav, cutout of Bricks holding the 500,000-sold RIAA plaque, "Music Producer & Placement Mentor" headline, free video training offer, white email card with the amber "Get Free Training Now" button, placement credits, slim footer. |
+| `/program.html` | The full long-form program page (dark, cinematic): main film / VSL, receipts marquee, artist wall, trophy wall, community, founder, the Program bento, Inside the Vault, curriculum, results, 160 video reviews, how it works, who it's for, FAQ. |
+
+The old long-form page used to live at `index.html`; it was renamed to `program.html` and the home page
+was rebuilt as the simple signup page.
+
+## Free training signup — how it works
+
+`index.html` + `css/signup.css` + `js/signup.js`.
+
+- **Design** — light `#f4f4f4` page, `#fdfdfd` header and form card, near-black Inter Tight headline,
+  amber `#eeaa14` CTA, grayscale placement wordmarks. Layout follows the Sam Ovens opt-in page:
+  cutout photo on the left, headline / offer / white form card / credibility row on the right.
+  On mobile the copy and form come first, then the full-bleed cutout sits on the footer line.
+- **Hero cutout** — `assets/signup/bricks-plaque.jpg` (1000w) and `bricks-plaque-640.jpg` (640w).
+  Background removed from the original photo, cutout composited onto flat `#f4f4f4` so it melts
+  into the page background. If you change the page background colour, re-composite the photo on the
+  new colour (or swap in a transparent PNG/WebP) or the rectangle will show.
+- **Social image** — `assets/signup/og.jpg` (1200×630). Regenerate after layout/copy changes.
+- **Email form** — configured at the top of `js/signup.js`:
+
+  ```js
+  const SIGNUP = {
+    endpoint: "",      // paste your form action URL (Formspree, Kit, Beehiiv, Skool, …)
+    trainingUrl: "",   // optional: URL revealed after signup ("Watch the training now")
+    storageKey: "bricks-free-training",
+  };
+  ```
+
+  With `endpoint` empty, the form still validates, shows the success state and stores signups in the
+  browser's `localStorage` under `bricks-free-training` (testing only — no email is sent). When
+  `endpoint` is set, the email is POSTed as form data (`email` field) and the success state only
+  shows after a 2xx response. Set `trainingUrl` to reveal a button linking to the free training after
+  signup.
+- **Copy to review** — headline "Music Producer & Placement Mentor"; offer "Get My FREE Video Training
+  On How To Get Your Beats Placed With Major Artists — the exact system I used to go from homeless to
+  producing for Drake, Young Thug & Lil Baby."; CTA "Get Free Training Now"; credits "Placements with:
+  Drake, Lil Wayne, Lil Baby, Young Thug, Gunna".
+
+## Full program page (`program.html`)
 
 - **Hero** — full-bleed retreat montage with gradient scrim, headline, stats and two CTAs.
 - **Main film** — a large 16:9 video sales-letter block at the top (`#film`). Click plays inline
@@ -48,12 +89,14 @@ Then open <http://localhost:8100>.
   [@thebricksacademy1157](https://www.youtube.com/@thebricksacademy1157).
 - **How it works**, **who it's for / not for**, **FAQ** and footer.
 - **Join buttons** — link straight to Skool (Producer Pathway VIP). There is no on-site
-  enrollment/pricing section or email form.
+  enrollment/pricing section or email form on this page.
 
 ## Swap the media
 
 | What | Where |
 | --- | --- |
+| Signup cutout | `assets/signup/bricks-plaque.jpg` + `bricks-plaque-640.jpg` |
+| Signup social image | `assets/signup/og.jpg` |
 | Hero video | `assets/video/hero.mp4` (16:9, muted-friendly, ~20s loop) |
 | Hero poster | `assets/video/hero-poster.jpg` |
 | Main film / VSL | `assets/video/hero.mp4` — swap the `src` in the `.vsl__frame` video for your sales video |
@@ -63,7 +106,7 @@ Then open <http://localhost:8100>.
 | Plaque-night photos | `assets/awards/*.jpg` (4:3 / 3:4 / square crops) |
 | Community photos | `assets/community/*.jpg` |
 
-The current hero is a cut from the retreat footage in `~/Desktop/retreat`. Re-encode with:
+The program page hero is a cut from the retreat footage in `~/Desktop/retreat`. Re-encode with:
 
 ```bash
 ffmpeg -i input.mp4 -an -vf "scale=1600:900:force_original_aspect_ratio=increase,crop=1600:900,fps=30" \
@@ -72,39 +115,44 @@ ffmpeg -i input.mp4 -an -vf "scale=1600:900:force_original_aspect_ratio=increase
 
 ## Add or change video reviews
 
-Each card is a `<button class="video" data-video="YOUTUBE_ID">` in `index.html`. The lightbox loads
+Each card is a `<button class="video" data-video="YOUTUBE_ID">` in `program.html`. The lightbox loads
 `youtube-nocookie.com/embed/<id>` on click. Add a matching 9:16 thumbnail in
 `assets/video-reviews/<id>.jpg` and update the name/quote in `video__meta`.
 
 ## Structure
 
 ```
-index.html
+index.html        Free Training signup page (home)
+program.html      Full long-form program page
 css/
-  fonts.css     local @font-face (Inter, Inter Tight, JetBrains Mono)
-  site.css      tokens, layout, sections, responsive, reduced motion
+  fonts.css       local @font-face (Inter, Inter Tight, JetBrains Mono)
+  signup.css      signup page layout, opt-in card, responsive
+  site.css        program page tokens, layout, sections, responsive, reduced motion
 js/
-  site.js       nav, reveal, counters, video lightbox
+  signup.js       email capture for the free training page
+  site.js         program page: nav, reveal, counters, video lightbox
 assets/
-  video/        hero.mp4 + poster
-  reviews/      member screenshots
-  video-reviews/ YouTube thumbnails
-  vault/        Bricks Audio product covers
-  artists/      placement artist portraits (Wikimedia Commons)
-  founder/      Bricks with plaques (portrait, 500K plaque, plaque wall)
-  awards/       plaque-night and Billboard-wall photos + Grammy silhouette
-  community/    retreat and mentorship photos
-  fonts/        woff2 files
-  img/          favicon
+  signup/         cutout portrait + social image
+  video/          hero.mp4 + poster
+  reviews/        member screenshots
+  video-reviews/  YouTube thumbnails
+  vault/          Bricks Audio product covers
+  artists/        placement artist portraits (Wikimedia Commons)
+  founder/        Bricks with plaques (portrait, 500K plaque, plaque wall)
+  awards/         plaque-night and Billboard-wall photos + Grammy silhouette
+  community/      retreat and mentorship photos
+  fonts/          woff2 files
+  img/            favicon
 ```
 
 ## Notes
 
-- Colours and type: near-black `#05070d`, blue `#3b82f6` / sky `#7cc4ff`, Inter Tight display,
+- Signup page palette: `#f4f4f4` background, `#fdfdfd` surfaces, `#070708` ink, `#eeaa14` amber CTA.
+  Program page palette: near-black `#05070d`, blue `#3b82f6` / sky `#7cc4ff`, Inter Tight display,
   Inter body, JetBrains Mono labels.
-- Motion respects `prefers-reduced-motion`; the hero falls back to its poster.
-- `index.html` loads `css/site.css?v=7` and `js/site.js?v=3`; bump the version after editing either
+- Motion respects `prefers-reduced-motion`; the program page hero falls back to its poster.
+- Both pages cache-bust their CSS/JS with `?v=` query strings; bump the version after editing either
   file so deploys and local reloads don't serve a stale copy.
 - Screenshots are the member's own submissions. Add the same "results vary" disclaimer wherever
   they're reused.
-- Deploy as a static site (Vercel: `vercel --prod`).
+- Deploy as a static site from this folder: `vercel --prod`.
