@@ -24,7 +24,7 @@ Then open <http://localhost:8100>.
 | Page | What it is |
 | --- | --- |
 | `/` (`index.html`) | **Free Class signup** — light, single-screen opt-in page: wordmark + minimal nav, cutout of Bricks holding the 500,000-sold RIAA plaque, "Get Paid To Make Beats." headline, free class offer (selling beats + placements), white email card with the larger amber "Sign Up For The Free Class" button, placement credits, slim footer. |
-| `/webinar.html` | **Dark class signup variant** — dark page in the program page's palette and typography: wordmark bar, "Free Class · By Bricks" pill eyebrow, "Get Paid To Make Beats." Inter Tight headline with gradient accent on "Paid", cutout of Bricks, dark glass email card with the larger blue "Sign Up For The Free Class" button, placement credits. Below it: receipts marquee, artist wall, trophy wall, then the slim footer. No film section and no sections after the trophy wall. |
+| `/webinar.html` | **Dark class signup variant** — dark page in the program page's palette and typography: wordmark bar, "Free Class · By Bricks" pill eyebrow, "Get Paid To Make Beats." Inter Tight headline with gradient accent on "Paid", cutout of Bricks, blue "Register" button (WebinarJam embed that opens the WebinarJam registration form in a modal), placement credits. Below it: receipts marquee, artist wall, trophy wall, then a bottom registration section with a second "Register" button, then the slim footer. No film section. |
 | `/program.html` | The full long-form program page (dark, cinematic): main film / VSL, receipts marquee, artist wall, trophy wall, community, founder, the Program bento, Inside the Vault, curriculum, results, 160 video reviews, how it works, who it's for, FAQ. |
 
 The old long-form page used to live at `index.html`; it was renamed to `program.html` and the home page
@@ -32,9 +32,9 @@ was rebuilt as the simple signup page.
 
 ## Signup pages — how they work
 
-Free class page: `index.html` + `css/signup.css` + `js/signup.js`.
-Dark class page: `webinar.html` + `css/webinar.css` (on top of `css/site.css`) + `js/signup.js` + `js/site.js`.
-Both pages share the same email form logic and `SIGNUP` config.
+Free class page: `index.html` + `css/signup.css` + `js/signup.js` (built-in email form, `SIGNUP` config).
+Dark class page: `webinar.html` + `css/webinar.css` (on top of `css/site.css`) + `js/site.js`, plus the
+WebinarJam button embed (hero + bottom registration section); it does not use `js/signup.js`.
 
 - **Design** — light `#f4f4f4` page, `#fdfdfd` header and form card, near-black Inter Tight headline,
   amber `#eeaa14` CTA, grayscale placement wordmarks. Layout follows the Sam Ovens opt-in page:
@@ -56,8 +56,7 @@ Both pages share the same email form logic and `SIGNUP` config.
   };
   ```
 
-  The same `js/signup.js` powers both the home page and `webinar.html`, so one endpoint captures both
-  lead forms. With `endpoint` empty, the form still validates, shows the success state and stores
+  This form is only on `index.html`. With `endpoint` empty, the form still validates, shows the success state and stores
   signups in the browser's `localStorage` under `bricks-free-training` (testing only — no email is
   sent). When `endpoint` is set, the email is POSTed as form data (`email` field) and the success state
   only shows after a 2xx response. Set `trainingUrl` to reveal a button linking to the training /
@@ -65,16 +64,35 @@ Both pages share the same email form logic and `SIGNUP` config.
 - **Copy to review** — headline "Get Paid To Make Beats."; offer "Get My FREE Class On How To Sell Your
   Beats, Get Placements With Major Artists, And Turn Making Beats Into Real Income — the exact system
   I used to go from homeless to producing for Drake, Young Thug & Lil Baby."; CTA "Sign Up For The Free
-  Class" (larger 64px / 60px pill, 1.34rem light / 1.3rem dark); credits "Placements with: Drake, Lil Wayne, Lil Baby,
+  Class" on the light home page (larger 64px pill, 1.34rem) and "Register" on the WebinarJam button
+  (24px, `#005eff` at 95% opacity, pill radius); credits "Placements with: Drake, Lil Wayne, Lil Baby,
   Young Thug, Gunna".
-- **Dark class variant** (`webinar.html`) — same email form and offer copy, but the top uses the dark
+- **WebinarJam button** (`webinar.html`) — the hero has the WebinarJam embed button instead of the email
+  form; a second identical button sits in the bottom `#register` section (heading "Get Paid To Make
+  Beats." + offer line). The snippet's markup is:
+
+  ```html
+  <div style="text-align:center;">
+    <button data-testid="registration-embed-button-btn" type="button" class="wj-embed-button"
+      data-webinarHash="okxn0t3" style="...">Register</button>
+  </div>
+  <script src="https://event.webinarjam.com/register/okxn0t3/embed-button?formTemplate=2&formColor=1&buttonText=Register"></script>
+  ```
+
+  One script tag at the end of `webinar.html` binds every `[data-webinarHash="okxn0t3"]` button and
+  opens WebinarJam's registration modal (injected `.wj_registration-overlay` / `#wj_registration_frame`).
+  Button text and the form template/colour live in the embed URL query; the inline button style is on
+  the `<button>` itself. `css/webinar.css` adds only layout/hover/focus styles (`.so-reg`) and the
+  bottom `.wj-cta` section; the modal itself is styled by WebinarJam (`styles_bottombar.css`).
+- **Dark class variant** (`webinar.html`) — same offer copy, but the top uses the dark
   program-page design language instead of the light Sam Ovens layout: fixed brand bar (reused `.nav`
   styles, hamburger on mobile/tablet), "Free Class · By Bricks" `.eyebrow--pill`, Inter Tight 800
   headline with the tight tracking and gradient accent on "Paid", old `.hero__lede` copy colours,
-  blue `.btn--primary`-style pill CTA on a dark glass card, and mono sky credits label. The cutout is composited onto flat `#05070d`
+  blue WebinarJam "Register" pill, and mono sky credits label. The cutout is composited onto flat `#05070d`
   (`bricks-plaque-dark.jpg` / `bricks-plaque-dark-640.jpg`), with the blue/violet glow kept on the
   copy side so no rectangle seam shows. Below the hero: `#proof` (receipts marquee), `#placements`
-  (artist wall), `#awards` (trophy wall), then the slim dark footer (`.wfoot`). The "Start here" /
+  (artist wall), `#awards` (trophy wall), `#register` (bottom registration section with the second
+  WebinarJam button), then the slim dark footer (`.wfoot`). The "Start here" /
   main-film section has been removed, and the community, founder, program, vault, curriculum,
   results, reviews, FAQ and join sections are not included. `js/site.js` is guarded for the sections
   that are absent from this page.
@@ -147,10 +165,10 @@ program.html      Full long-form program page
 css/
   fonts.css       local @font-face (Inter, Inter Tight, JetBrains Mono)
   signup.css      light class signup page layout, opt-in card, responsive
-  webinar.css     dark signup hero (.so-hero/.so-*) for webinar.html + slim footer (.wfoot)
+  webinar.css     dark signup hero (.so-hero/.so-*), WebinarJam button (.so-reg), bottom CTA (.wj-cta), slim footer (.wfoot)
   site.css        dark program tokens, layout, sections, responsive, reduced motion
 js/
-  signup.js       email capture for index.html + webinar.html
+  signup.js       email capture for index.html
   site.js         webinar/program: film, reveal, marquee, video lightbox (guarded)
 assets/
   signup/         cutouts (light + dark) + social images (og.jpg, og-webinar.jpg)
@@ -174,8 +192,10 @@ assets/
 - Motion respects `prefers-reduced-motion`; the program page hero falls back to its poster.
 - Pages cache-bust their CSS/JS with `?v=` query strings; bump the version after editing a file so
   deploys and local reloads don't serve a stale copy.
-- `js/signup.js` wraps its code in an IIFE so it can load alongside `js/site.js` on `webinar.html`
-  without global `$` / `$$` collisions.
+- `js/signup.js` wraps its code in an IIFE so it can load alongside other scripts without global
+  `$` / `$$` collisions. `webinar.html` uses the WebinarJam button embed instead; its script injects
+  its own jQuery and modal overlay. The bottom `#register` section is part of `webinar.html` and sits
+  between `#awards` and the footer.
 - Screenshots are the member's own submissions. Add the same "results vary" disclaimer wherever
   they're reused.
 - Deploy as a static site from this folder: `vercel --prod`.

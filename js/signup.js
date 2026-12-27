@@ -1,5 +1,5 @@
 /* ============================================================
-   BRICKS ACADEMY — Email capture (home + webinar pages)
+   BRICKS ACADEMY — Email capture (light home page)
    ============================================================ */
 (() => {
   "use strict";
@@ -7,7 +7,7 @@
   /*
     Connect the forms to your email tool (Formspree, Kit/ConvertKit, Beehiiv,
     Mailchimp, Skool, etc.) by pasting its action URL below. Emails are POSTed
-    as form data with an `email` field. Shared by index.html and webinar.html.
+    as form data with an `email` field. Used by index.html (webinar.html uses WebinarJam).
 
     Leave `endpoint` empty while testing: signups are still validated and stored
     in this browser's localStorage under `bricks-free-training`.

@@ -89,168 +89,22 @@
 .so-lede strong { font-weight: 600; color: #fff; }
 
 /* ------------------------------------------------------------
-   Webinar opt-in card
+   WebinarJam register button
    ------------------------------------------------------------ */
-.so-form {
-  margin-top: clamp(1.5rem, 3.4vh, 2.2rem);
+.so-reg {
+  margin-top: clamp(1.7rem, 3.6vh, 2.3rem);
   max-width: 600px;
-}
-
-.so-form__card,
-.so-done {
-  background: linear-gradient(180deg, rgba(13, 20, 36, 0.92), rgba(8, 12, 23, 0.94));
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(12px);
-}
-
-.so-form__card { padding: clamp(1.3rem, 2.4vw, 1.85rem); }
-
-.so-form label {
-  display: block;
-  margin-bottom: 0.55rem;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: #dbe5f8;
-}
-.so-form label span { color: var(--sky); }
-
-.so-form input[type="email"] {
-  display: block;
-  width: 100%;
-  height: 56px;
-  padding: 0 1rem;
-  font-family: inherit;
-  font-size: 1rem;
-  color: #fff;
-  background: rgba(5, 7, 13, 0.75);
-  border: 1px solid rgba(140, 178, 255, 0.22);
-  border-radius: 12px;
-  -webkit-appearance: none;
-  appearance: none;
-  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
-}
-.so-form input[type="email"]::placeholder { color: #6d7c9c; opacity: 1; }
-.so-form input[type="email"]::-webkit-contacts-auto-fill-button,
-.so-form input[type="email"]::-webkit-credentials-auto-fill-button {
-  visibility: hidden;
-  display: none !important;
-  pointer-events: none;
-  position: absolute;
-  right: 0;
-}
-.so-form input[type="email"]::-ms-reveal,
-.so-form input[type="email"]::-ms-clear { display: none; }
-.so-form input[type="email"]:hover { border-color: rgba(140, 178, 255, 0.42); }
-.so-form input[type="email"]:focus {
-  outline: none;
-  border-color: var(--sky);
-  background: rgba(5, 7, 13, 0.9);
-  box-shadow: 0 0 0 3px rgba(124, 196, 255, 0.18);
-}
-.so-form input[type="email"][aria-invalid="true"] {
-  border-color: var(--bad);
-  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.16);
-}
-.so-form input[type="email"]:-webkit-autofill,
-.so-form input[type="email"]:-webkit-autofill:hover,
-.so-form input[type="email"]:-webkit-autofill:focus {
-  -webkit-text-fill-color: #fff;
-  -webkit-box-shadow: 0 0 0 1000px #070b14 inset;
-  caret-color: #fff;
-}
-
-.so-error {
-  margin: 0.5rem 0 0;
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--bad);
-}
-
-.so-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  min-height: 64px;
-  margin-top: 1.15rem;
-  padding: 0.95rem 1.4rem;
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: clamp(1.08rem, 1.5vw, 1.3rem);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
-  color: #fff;
   text-align: center;
-  background: linear-gradient(180deg, #4b8dfb, #2f6fe4);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: 0 12px 34px rgba(47, 111, 228, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  transition: transform 0.2s var(--ease), box-shadow 0.2s, filter 0.2s;
+}
+
+.so-reg .wj-embed-button {
+  max-width: 100%;
+  transition: transform 0.2s var(--ease), filter 0.2s;
   touch-action: manipulation;
 }
-.so-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 16px 44px rgba(47, 111, 228, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-}
-.so-btn:active { transform: translateY(0); }
-.so-btn[disabled] { opacity: 0.7; cursor: progress; transform: none; }
-
-.so-fine {
-  margin: 0.75rem 0 0;
-  text-align: center;
-  font-size: 0.82rem;
-  color: var(--dim);
-}
-
-.so-done {
-  padding: clamp(1.6rem, 3vw, 2.2rem) clamp(1.3rem, 2.4vw, 1.85rem) 1.4rem;
-  text-align: center;
-}
-.so-done:focus { outline: none; }
-.so-check {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 1rem;
-  border-radius: 50%;
-  background: rgba(59, 130, 246, 0.16);
-  border: 1px solid rgba(124, 196, 255, 0.3);
-  color: var(--sky);
-}
-.so-check svg { width: 27px; height: 27px; }
-.so-done h2 {
-  margin: 0;
-  font-family: "Inter Tight", sans-serif;
-  font-size: 1.8rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  color: #fff;
-}
-.so-done p {
-  margin: 0.55rem auto 0;
-  max-width: 36ch;
-  color: var(--muted);
-  font-size: 0.98rem;
-}
-.so-done p strong { color: #fff; overflow-wrap: anywhere; }
-.so-again {
-  min-height: 44px;
-  margin-top: 0.65rem;
-  padding: 0.5rem 0.75rem;
-  font-family: inherit;
-  font-size: 0.86rem;
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.so-again:hover { color: #fff; }
+.so-reg .wj-embed-button:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.so-reg .wj-embed-button:active { transform: translateY(0); }
+.so-reg .wj-embed-button:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
 
 /* ------------------------------------------------------------
    Placement credits
@@ -350,9 +204,7 @@
   .so-copy .eyebrow { margin-bottom: 1.1rem; }
   .so-copy h1 { margin-bottom: 1.1rem; font-size: clamp(2rem, 10.2vw, 2.6rem); }
   .so-lede { font-size: 1rem; line-height: 1.58; }
-  .so-form__card { padding: 1.2rem 1.05rem 1.15rem; }
-  .so-form input[type="email"] { height: 56px; font-size: 16px; }
-  .so-btn { min-height: 60px; font-size: 1.1rem; padding-inline: 1rem; }
+  .so-reg .wj-embed-button { padding: 16px 56px !important; font-size: 22px !important; }
   .so-cred__list { gap: 0.2rem 0.95rem; }
   .so-cred__list li { font-size: 1.02rem; }
 }
@@ -361,6 +213,35 @@
   .so-copy h1 { font-size: 2rem; }
   .so-cred__list li { font-size: 0.95rem; }
 }
+
+/* ------------------------------------------------------------
+   Bottom registration section
+   ------------------------------------------------------------ */
+.wj-cta {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(720px 360px at 50% 0%, rgba(59, 130, 246, 0.18), transparent 72%),
+    radial-gradient(520px 300px at 85% 90%, rgba(167, 139, 250, 0.1), transparent 72%),
+    linear-gradient(180deg, #05070d, #04060b);
+  border-top: 1px solid var(--line);
+}
+.wj-cta__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.wj-cta .eyebrow { margin-bottom: 1.4rem; }
+.wj-cta .h2 { font-weight: 800; letter-spacing: -0.04em; }
+.wj-cta__lede {
+  max-width: 46ch;
+  margin: 1.2rem auto 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.25vw, 1.14rem);
+  line-height: 1.6;
+}
+.so-reg--bottom { margin: clamp(1.8rem, 4vw, 2.8rem) auto 0; }
 
 /* ------------------------------------------------------------
    Slim dark footer (page ends after the trophy wall)
